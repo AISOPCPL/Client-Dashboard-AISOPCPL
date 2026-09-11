@@ -11,24 +11,28 @@
     />
     <style>
       :root {
-        --bg-primary: #fcfaf6;
-        --bg-secondary: #f4efe6;
-        --bg-card: #ffffff;
-        --bg-card-hover: #fcfbf7;
+        --bg-primary: #FAFAFA;
+        --bg-secondary: #F4F4F4;
+        --bg-card: #FFFFFF;
+        --bg-card-hover: #FFFBF7;
+        --accent-orange: #F3811E;
+        --accent-orange-light: #FF9B42;
+        --accent-orange-glow: rgba(243, 129, 30, 0.15);
         --accent-blue: #c87d55;
         --accent-blue-light: #dd926b;
-        --accent-green: #608066;
-        --accent-amber: #bfa15f;
-        --accent-red: #b85a5a;
-        --accent-purple: #84697c;
-        --text-primary: #2c2520;
-        --text-secondary: #6e625a;
-        --text-muted: #9c8e85;
-        --border: rgba(110, 98, 90, 0.12);
-        --border-accent: rgba(200, 125, 85, 0.4);
-        --glass: rgba(255, 255, 255, 0.85);
-        --shadow-card: 0 4px 20px rgba(110, 98, 90, 0.08);
-        --shadow-glow-blue: 0 0 20px rgba(200, 125, 85, 0.1);
+        --accent-green: #2E7D32;
+        --accent-amber: #ED6C02;
+        --accent-red: #D32F2F;
+        --accent-purple: #7B1FA2;
+        --text-primary: #121212;
+        --text-secondary: #4A4A4A;
+        --text-muted: #757575;
+        --border: #E0E0E0;
+        --border-accent: rgba(243, 129, 30, 0.4);
+        --glass: rgba(255, 255, 255, 0.92);
+        --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.06);
+        --shadow-glow-orange: 0 0 20px rgba(243, 129, 30, 0.18);
+        --shadow-glow-blue: 0 0 20px rgba(243, 129, 30, 0.18);
         --radius: 12px;
         --radius-lg: 16px;
       }
@@ -50,29 +54,6 @@
       }
       .screen.active {
         display: flex;
-      }
-      :root {
-        --bg-primary: #FAFAFA;
-        --bg-secondary: #F4F4F4;
-        --bg-card: #FFFFFF;
-        --bg-card-hover: #FFFBF7;
-        --accent-orange: #F3811E;
-        --accent-orange-light: #FF9B42;
-        --accent-orange-glow: rgba(243, 129, 30, 0.15);
-        --accent-green: #2E7D32;
-        --accent-amber: #ED6C02;
-        --accent-red: #D32F2F;
-        --accent-purple: #7B1FA2;
-        --text-primary: #121212;
-        --text-secondary: #4A4A4A;
-        --text-muted: #757575;
-        --border: #E0E0E0;
-        --border-accent: rgba(243, 129, 30, 0.4);
-        --glass: rgba(255, 255, 255, 0.92);
-        --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.06);
-        --shadow-glow-orange: 0 0 20px rgba(243, 129, 30, 0.18);
-        --radius: 12px;
-        --radius-lg: 16px;
       }
 
       #screen-login {
@@ -108,43 +89,6 @@
         object-fit: cover;
         border-radius: 8px 8px 0 0;
         margin-bottom: 15px;
-      }
-      .login-logo {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        margin-bottom: 32px;
-      }
-
-      .logo-icon {
-        width: 44px;
-        height: 44px;
-        background: linear-gradient(
-          135deg,
-          var(--accent-orange),
-          var(--accent-orange-light)
-        );
-        color: #ffffff;
-        border-radius: 10px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 20px;
-      }
-
-      .login-logo h1 {
-        font-size: 22px;
-        font-weight: 700;
-        letter-spacing: -0.5px;
-        color: var(--text-primary);
-      }
-
-      .login-logo span {
-        font-size: 11px;
-        color: var(--text-muted);
-        text-transform: uppercase;
-        letter-spacing: 2px;
-        display: block;
       }
 
       .role-tabs {
@@ -211,11 +155,6 @@
         box-shadow: 0 0 0 3px var(--accent-orange-glow);
       }
 
-      .form-group select option {
-        background: #FFFFFF;
-        color: var(--text-primary);
-      }
-
       .btn {
         display: inline-flex;
         align-items: center;
@@ -257,32 +196,6 @@
 
       .btn-ghost:hover {
         background: rgba(0, 0, 0, 0.08);
-      }
-
-      :root {
-        --bg-primary: #fcfaf6;
-        --bg-secondary: #f4efe6;
-        --bg-card: #ffffff;
-        --bg-card-hover: #fcfbf7;
-        --accent-orange: #f3811e;
-        --accent-orange-light: #ff9b42;
-        --accent-orange-glow: rgba(243, 129, 30, 0.15);
-        --accent-blue: #f3811e;
-        --accent-blue-light: #ff9b42;
-        --accent-green: #608066;
-        --accent-amber: #bfa15f;
-        --accent-red: #b85a5a;
-        --accent-purple: #84697c;
-        --text-primary: #2c2520;
-        --text-secondary: #6e625a;
-        --text-muted: #9c8e85;
-        --border: rgba(110, 98, 90, 0.12);
-        --border-accent: rgba(243, 129, 30, 0.4);
-        --glass: rgba(255, 255, 255, 0.85);
-        --shadow-card: 0 4px 20px rgba(110, 98, 90, 0.08);
-        --shadow-glow-blue: 0 0 20px rgba(243, 129, 30, 0.18);
-        --radius: 12px;
-        --radius-lg: 16px;
       }
 
       #screen-admin {
@@ -1372,7 +1285,7 @@
         <div class="sidebar-logo">
           <div class="logo-icon">⚡</div>
           <div>
-            <h2>Client Dashboard</h2>
+            <h2>Client Portal</h2>
             <span>Admin Panel</span>
           </div>
         </div>
@@ -1608,6 +1521,20 @@
             >
               Delivery Challans
             </button>
+            <!-- DAILY SAFETY CHECK TAB (ADMIN) -->
+            <button
+              class="tab"
+              onclick="swTab('safety', this, 'screen-client-detail', 'tab-')"
+            >
+              Daily Labour Count
+            </button>
+            <!-- PROJECT SPECIFICATION CHANGES TAB (ADMIN) -->
+            <button
+              class="tab"
+              onclick="swTab('spec', this, 'screen-client-detail', 'tab-')"
+            >
+              Specification Changes
+            </button>
             <!-- ADMIN DASHBOARD TAB BUTTON -->
             <button
               class="tab"
@@ -1630,6 +1557,14 @@
           </div>
           <div id="tab-challan" class="tab-panel">
             <div class="doc-list" id="d-challan"></div>
+          </div>
+          <!-- DAILY SAFETY CHECK PANEL (ADMIN) -->
+          <div id="tab-safety" class="tab-panel">
+            <div class="doc-list" id="d-safety"></div>
+          </div>
+          <!-- PROJECT SPECIFICATION CHANGES PANEL (ADMIN) -->
+          <div id="tab-spec" class="tab-panel">
+            <div class="doc-list" id="d-spec"></div>
           </div>
           <!-- ADMIN DASHBOARD TAB PANEL -->
           <div id="tab-dashboard" class="tab-panel"></div>
@@ -1743,6 +1678,20 @@
             >
               Delivery Challans
             </button>
+            <!-- DAILY SAFETY CHECK TAB (CLIENT) -->
+            <button
+              class="tab"
+              onclick="swTab('safety', this, 'screen-client-card', 'cc-')"
+            >
+              Daily Safety Check
+            </button>
+            <!-- PROJECT SPECIFICATION CHANGES TAB (CLIENT) -->
+            <button
+              class="tab"
+              onclick="swTab('spec', this, 'screen-client-card', 'cc-')"
+            >
+              Specification Changes
+            </button>
             <!-- CLIENT DASHBOARD TAB BUTTON -->
             <button
               class="tab"
@@ -1766,6 +1715,14 @@
           </div>
           <div id="cc-challan" class="tab-panel">
             <div class="doc-list" id="cc-challan-list"></div>
+          </div>
+          <!-- DAILY SAFETY CHECK PANEL (CLIENT) -->
+          <div id="cc-safety" class="tab-panel">
+            <div class="doc-list" id="cc-safety-list"></div>
+          </div>
+          <!-- PROJECT SPECIFICATION CHANGES PANEL (CLIENT) -->
+          <div id="cc-spec" class="tab-panel">
+            <div class="doc-list" id="cc-spec-list"></div>
           </div>
           <!-- CLIENT DASHBOARD TAB PANEL -->
           <div id="cc-dashboard" class="tab-panel"></div>
@@ -1837,6 +1794,14 @@
       const CHALLAN_ID = "1ssmVTMIvMmNcqm5oloGabxX6XrWd-qMWCxzb5QYdc6s";
       const CHALLAN_GID = "1102974409";
 
+      // DAILY SAFETY CHECK SHEET CONFIGURATION
+      const SAFETY_ID = "1Lub7fEdgOKBjfuLDpMhYQ4do78_DamGxLasxjIbf9Vo";
+      const SAFETY_GID = "0";
+
+      // PROJECT SPECIFICATION CHANGES CONFIGURATION
+      const SPEC_ID = "1oOS8lE1JviRkNhbM7FP_0VUxPV9FZgMU70t_j0A_N2A";
+      const SPEC_GID = "944341180";
+
       let LS = { pw: {}, msgs: {}, stats: { links: 0, proj: 0, clients: 0 }, session: null };
       function loadLS() {
         try {
@@ -1854,11 +1819,15 @@
       // ── RUNTIME STATE ─────────────────────────────────
       let projectRows = [];
       let challanRows = [];
+      let safetyRows = [];
+      let specRows = [];
       let loginRole = "admin";
       let curUser = null;
       let curCid = null;
       let fmsLoadError = null;
       let challanLoadError = null;
+      let safetyLoadError = null;
+      let specLoadError = null;
       let lastFmsUrl = "";
 
       // ── JSONP SHEET FETCHER ───────────────────────────
@@ -1991,6 +1960,28 @@
           challanRows = [];
           challanLoadError = e.message;
           console.error("[Challan] Failed to load Delivery Challans:", e);
+        }
+
+        // Fetch Daily Safety Check Sheet
+        try {
+          const safetyData = await fetchSheetGviz(SAFETY_ID, SAFETY_GID);
+          safetyRows = gvizToObjs(safetyData);
+          safetyLoadError = null;
+        } catch (e) {
+          safetyRows = [];
+          safetyLoadError = e.message;
+          console.error("[Safety] Failed to load Daily Safety Checks:", e);
+        }
+
+        // Fetch Project Specification Changes Sheet
+        try {
+          const specData = await fetchSheetGviz(SPEC_ID, SPEC_GID);
+          specRows = gvizToObjs(specData);
+          specLoadError = null;
+        } catch (e) {
+          specRows = [];
+          specLoadError = e.message;
+          console.error("[Spec] Failed to load Specification Changes:", e);
         }
 
         // Fetch FMS Sheet
@@ -2167,50 +2158,229 @@
         return extraDocs;
       }
 
-   
-function getClientChallans(client) {
-  if (!challanRows.length || !client) return [];
-  const norm = (s) => (s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
-  const projName = norm(client.project || client.name);
-  const clientName = norm(client.name);
+      function getClientChallans(client) {
+        if (!challanRows.length || !client) return [];
+        const norm = (s) => (s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+        const projName = norm(client.project || client.name);
+        const clientName = norm(client.name);
 
-  const filtered = challanRows.filter((r) => {
-    const rowVal = norm(
-      gcol(r, "ProjectName", "Project Name", "Project", "Client", "Client Name") || Object.values(r).join(" ")
-    );
-    return (
-      (projName && rowVal.includes(projName)) ||
-      (clientName && rowVal.includes(clientName))
-    );
-  });
+        const filtered = challanRows.filter((r) => {
+          const rowVal = norm(
+            gcol(r, "ProjectName", "Project Name", "Project", "Client", "Client Name") || Object.values(r).join(" ")
+          );
+          return (
+            (projName && rowVal.includes(projName)) ||
+            (clientName && rowVal.includes(clientName))
+          );
+        });
 
-  return filtered.sort((a, b) => {
-    const dateAStr = gcol(a, "Date", "Challan Date", "DC Date");
-    const dateBStr = gcol(b, "Date", "Challan Date", "DC Date");
+        return filtered.sort((a, b) => {
+          const dateAStr = gcol(a, "Date", "Challan Date", "DC Date");
+          const dateBStr = gcol(b, "Date", "Challan Date", "DC Date");
 
-    const parseDateObj = (dStr) => {
-      if (!dStr) return new Date(0);
-      const parts = dStr.trim().split(/[/.-]/);
-      if (parts.length === 3) {
-        let p1 = parseInt(parts[0], 10);
-        let p2 = parseInt(parts[1], 10);
-        let year = parseInt(parts[2], 10);
+          const parseDateObj = (dStr) => {
+            if (!dStr) return new Date(0);
+            const parts = dStr.trim().split(/[/.-]/);
+            if (parts.length === 3) {
+              let p1 = parseInt(parts[0], 10);
+              let p2 = parseInt(parts[1], 10);
+              let year = parseInt(parts[2], 10);
 
-        if (p1 > 12) {
-          return new Date(year, p2 - 1, p1);
-        }
-        return new Date(year, p1 - 1, p2);
+              if (p1 > 12) {
+                return new Date(year, p2 - 1, p1);
+              }
+              return new Date(year, p1 - 1, p2);
+            }
+            return new Date(dStr);
+          };
+
+          const dateA = parseDateObj(dateAStr);
+          const dateB = parseDateObj(dateBStr);
+
+          return dateB - dateA;
+        });
       }
-      return new Date(dStr);
-    };
 
-    const dateA = parseDateObj(dateAStr);
-    const dateB = parseDateObj(dateBStr);
+      function getClientSafetyChecks(client) {
+        if (!safetyRows.length || !client) return [];
+        
+        const norm = (s) => (s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+        const projName = norm(client.project);
+        const clientName = norm(client.name);
 
-    return dateB - dateA;
-  });
-}
-  
+        const filtered = safetyRows.filter((r) => {
+          const rowVal = norm(
+            gcol(r, "ProjectName", "Project Name", "Project", "Client", "Client Name") || Object.values(r).join(" ")
+          );
+          return (
+            (projName && rowVal.includes(projName)) ||
+            (clientName && rowVal.includes(clientName))
+          );
+        });
+
+        return filtered.sort((a, b) => {
+          const dateAStr = gcol(a, "Date", "Safety Date", "Check Date", "Timestamp");
+          const dateBStr = gcol(b, "Date", "Safety Date", "Check Date", "Timestamp");
+
+          const parseDDMMYYYY = (dStr) => {
+            if (!dStr) return new Date(0);
+            
+            const trimmed = String(dStr).trim();
+            const parts = trimmed.split(/[/.-]/);
+            
+            if (parts.length === 3) {
+              let day = parseInt(parts[0], 10);
+              let month = parseInt(parts[1], 10);
+              let year = parseInt(parts[2], 10);
+
+              if (year < 100) year += 2000; 
+
+              return new Date(year, month - 1, day);
+            }
+            
+            const parsed = new Date(trimmed);
+            return isNaN(parsed.getTime()) ? new Date(0) : parsed;
+          };
+
+          const dateA = parseDDMMYYYY(dateAStr);
+          const dateB = parseDDMMYYYY(dateBStr);
+
+          return dateB - dateA;
+        });
+      }
+
+      function getClientSpecChanges(client) {
+        if (!specRows.length || !client) return [];
+        const norm = (s) => (s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+        const projName = norm(client.project);
+        const clientName = norm(client.name);
+
+        const filtered = specRows.filter((r) => {
+          const rowVal = norm(
+            gcol(r, "ProjectName", "Project Name", "Project", "Client", "Client Name") || Object.values(r).join(" ")
+          );
+          return (
+            (projName && rowVal.includes(projName)) ||
+            (clientName && rowVal.includes(clientName))
+          );
+        });
+
+        return filtered.sort((a, b) => {
+          const dateAStr = gcol(a, "Date", "Change Date", "Timestamp");
+          const dateBStr = gcol(b, "Date", "Change Date", "Timestamp");
+
+          const parseDDMMYYYY = (dStr) => {
+            if (!dStr) return new Date(0);
+            const trimmed = String(dStr).trim();
+            const parts = trimmed.split(/[/.-]/);
+            if (parts.length === 3) {
+              let day = parseInt(parts[0], 10);
+              let month = parseInt(parts[1], 10);
+              let year = parseInt(parts[2], 10);
+              if (year < 100) year += 2000;
+              return new Date(year, month - 1, day);
+            }
+            const parsed = new Date(trimmed);
+            return isNaN(parsed.getTime()) ? new Date(0) : parsed;
+          };
+
+          return parseDDMMYYYY(dateBStr) - parseDDMMYYYY(dateAStr);
+        });
+      }
+
+      function specListHtml(specChanges) {
+        if (!specChanges || !specChanges.length) {
+          return '<div class="empty-state"><div class="ei">📝</div><p>No Project Specification Changes found for this client.</p></div>';
+        }
+
+        return specChanges
+          .map((sc) => {
+            const date = gcol(sc, "Date", "Change Date") || "N/A";
+            const specificChange = gcol(sc, "Specific Change", "SpecificChange", "Change") || "—";
+            const costChange = gcol(sc, "Cost Change", "CostChange", "Cost") || "—";
+            const requestedBy = gcol(sc, "Requested By", "RequestedBy") || "—";
+            const approvalStatus = gcol(sc, "Approval Status", "ApprovalStatus", "Status") || "Pending";
+
+            const specUpload = gcol(sc, "Upload (Specific Change)", "Upload Specific Change", "Upload(Specific Change)", "Upload");
+            const costUpload = gcol(sc, "Upload (Cost Change)", "Upload Cost Change", "Upload(Cost Change)");
+
+            const specDocs = extractUploadDocs(specUpload);
+            const costDocs = extractUploadDocs(costUpload);
+
+            const renderDocs = (docs, label, color) => {
+              if (!docs.length) return "";
+              return `<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:6px">${docs
+                .map((d) =>
+                  d.url
+                    ? `<a href="${esc(d.url)}" target="_blank" rel="noopener noreferrer" class="doc-item" style="padding:4px 8px;text-decoration:none;"><div class="doc-info"><div class="doc-name" style="font-size:11px;">📎 ${label}: ${esc(d.name !== "View Document" ? d.name : "View Attachment")}</div></div><span class="doc-viewer-badge" style="color:${color}">↗ Open</span></a>`
+                    : `<span style="font-size:11px;color:var(--text-muted);padding:2px 6px;background:rgba(255,255,255,.04);border-radius:4px">📎 ${label}: ${esc(d.name)}</span>`
+                )
+                .join("")}</div>`;
+            };
+
+            const statusBadgeClass = approvalStatus.toLowerCase().includes("approved") 
+              ? "badge-done" 
+              : approvalStatus.toLowerCase().includes("reject") 
+                ? "status-pending" 
+                : "badge-active";
+
+            return `<div class="challan-card" style="border-left: 4px solid var(--accent-purple);">
+              <div class="challan-header">
+                <span class="challan-title" style="color:var(--accent-purple)">Specific Change</span>
+                <span class="fms-step-badge ${statusBadgeClass}">${esc(approvalStatus)}</span>
+              </div>
+              <div style="font-size:13px; margin-top:8px; display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+                <div><span style="color:var(--text-muted)">Date:</span> <strong>${esc(date)}</strong></div>
+                <div><span style="color:var(--text-muted)">Requested By:</span> <strong>${esc(requestedBy)}</strong></div>
+                <div style="grid-column: span 2;"><span style="color:var(--text-muted)">Specific Change:</span> <strong>${esc(specificChange)}</strong></div>
+                <div style="grid-column: span 2;"><span style="color:var(--text-muted)">Cost Change:</span> <strong>${esc(costChange)}</strong></div>
+              </div>
+              ${renderDocs(specDocs, "Spec File", "var(--accent-purple)")}
+              ${renderDocs(costDocs, "Cost File", "var(--accent-amber)")}
+            </div>`;
+          })
+          .join("");
+      }
+
+      function safetyListHtml(safetyChecks) {
+        if (!safetyChecks || !safetyChecks.length) {
+          return '<div class="empty-state"><div class="ei">🛡️</div><p>No Daily Safety Checks found for this client.</p></div>';
+        }
+
+        return safetyChecks
+          .map((sc, idx) => {
+            const date = gcol(sc, "Date") || "N/A";
+            const agencyName = gcol(sc, "Agency Name", "Agency", "Contractor") || "N/A";
+            const labourCount = gcol(sc, "Total Labous Count", "Total Labour Count") || "0";
+            const photoLink = gcol(sc, "Upload Photo", "Photo", "Image", "Upload", "Photo Upload");
+            
+            const photos = extractUploadDocs(photoLink);
+
+            let photosHtml = "";
+            if (photos.length) {
+              photosHtml = `<div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px">${photos
+                .map((p) =>
+                  p.url
+                    ? `<a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" class="doc-item" style="padding:6px 10px;text-decoration:none;cursor:pointer"><div class="doc-icon" style="background:rgba(46,125,50,.1);width:28px;height:28px;font-size:13px">📷</div><div class="doc-info"><div class="doc-name">${esc(p.name && p.name !== "View Document" ? p.name : "View Photo")}</div></div><span class="doc-viewer-badge" style="color:var(--accent-green)">↗ View Photo</span></a>`
+                    : `<span style="font-size:11px;color:var(--text-muted);padding:4px 8px;background:rgba(255,255,255,.04);border-radius:6px">${esc(p.name)}</span>`
+                )
+                .join("")}</div>`;
+            }
+
+            return `<div class="challan-card" style="border-left: 4px solid var(--accent-orange);">
+              <div class="challan-header">
+                <span class="challan-title" style="color:var(--accent-orange)">Safety Check - ${esc(agencyName)}</span>
+                <span class="challan-date">📅 ${esc(date)}</span>
+              </div>
+              <div style="font-size:13px; margin-top:8px;">
+                <div style="margin-bottom:4px;"><span style="color:var(--text-muted)">Agency Name:</span> <strong>${esc(agencyName)}</strong></div>
+                <div style="margin-bottom:4px;"><span style="color:var(--text-muted)">Total Labour Count:</span> <strong>${esc(labourCount)} Workers</strong></div>
+              </div>
+              ${photosHtml}
+            </div>`;
+          })
+          .join("");
+      }
 
       function challanListHtml(challans, opts) {
         const adminMode = !!(opts && opts.adminMode);
@@ -2441,19 +2611,17 @@ function getClientChallans(client) {
         return `<div class="logo-fallback" style="background:${col}22;color:${col}">${initials(client.name)}</div>`;
       }
 
-function getFmsSteps(client) {
+      function getFmsSteps(client) {
         const normalize = (s) => (s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
 
         const projName = normalize(client.project || client.name);
         if (!projName || !FMS_DATA_ROWS.length) return [];
 
-      
         let matched = FMS_DATA_ROWS.filter((r) => {
           const rp = normalize(r[1]);
           return rp && (rp === projName || rp.includes(projName) || projName.includes(rp));
         });
 
-        
         if (!matched.length) {
           return [];
         }
@@ -2566,62 +2734,57 @@ function getFmsSteps(client) {
       }
 
       function allDocsHtml(client, steps, opts) {
-  const adminMode = !!(opts && opts.adminMode);
-  
-  const projectDocs = extractProjectDocs(client && client.docs).map((d) => ({
-    ...d,
-    category: "Project Details Documents"
-  }));
+        const adminMode = !!(opts && opts.adminMode);
+        
+        const projectDocs = extractProjectDocs(client && client.docs).map((d) => ({
+          ...d,
+          category: "Project Details Documents"
+        }));
 
-  const specificFmsDocs = extractOtherFmsDocs(client);
+        const specificFmsDocs = extractOtherFmsDocs(client);
 
-  const stepDocs = [];
-  (steps || []).forEach((s) =>
-    (s.docs || []).forEach((d) => {
-      if (d.name) stepDocs.push({ ...d, step: s.name });
-    })
-  );
+        const stepDocs = [];
+        (steps || []).forEach((s) =>
+          (s.docs || []).forEach((d) => {
+            if (d.name) stepDocs.push({ ...d, step: s.name });
+          })
+        );
 
-  const groupedDocs = {};
+        const groupedDocs = {};
 
+        projectDocs.forEach(doc => {
+          const cat = doc.category || "General Documents";
+          if (!groupedDocs[cat]) groupedDocs[cat] = [];
+          groupedDocs[cat].push(doc);
+        });
 
-  projectDocs.forEach(doc => {
-    const cat = doc.category || "General Documents";
-    if (!groupedDocs[cat]) groupedDocs[cat] = [];
-    groupedDocs[cat].push(doc);
-  });
+        specificFmsDocs.forEach(doc => {
+          let cat = doc.category ? doc.category.replace(/\b\w/g, l => l.toUpperCase()) : "Other Documents";
+          if (!groupedDocs[cat]) groupedDocs[cat] = [];
+          groupedDocs[cat].push(doc);
+        });
 
+        if (!Object.keys(groupedDocs).length && !stepDocs.length) {
+          return '<div class="empty-state"><div class="ei">📂</div><p>No documents found for this client.</p></div>';
+        }
 
-  specificFmsDocs.forEach(doc => {
-    // Header name chi Case Formatting (Capitalize First Letters)
-    let cat = doc.category ? doc.category.replace(/\b\w/g, l => l.toUpperCase()) : "Other Documents";
-    if (!groupedDocs[cat]) groupedDocs[cat] = [];
-    groupedDocs[cat].push(doc);
-  });
+        let html = "";
 
-  if (!Object.keys(groupedDocs).length && !stepDocs.length) {
-    return '<div class="empty-state"><div class="ei">📂</div><p>No documents found for this client.</p></div>';
-  }
+        for (const [categoryName, docList] of Object.entries(groupedDocs)) {
+          if (docList.length > 0) {
+            html += `<div class="doc-section-label" style="font-weight:700; margin-bottom:10px; color:var(--accent-orange); text-transform: uppercase;">📁 ${esc(categoryName)}</div>`;
+            html += docsListHtml(docList, { adminMode });
+            html += '<div style="margin-top:20px;"></div>';
+          }
+        }
 
-  let html = "";
+        html += '<div class="doc-section-label" style="font-weight:700; margin-bottom:10px; color:var(--text-primary); text-transform: uppercase;">📋 Step Timeline Documents</div>';
+        html += stepDocs.length
+          ? docsListHtml(stepDocs, { adminMode })
+          : '<div class="empty-state" style="padding:15px"><p style="font-size:12px">No documents listed in FMS steps.</p></div>';
 
-
-  for (const [categoryName, docList] of Object.entries(groupedDocs)) {
-    if (docList.length > 0) {
-      html += `<div class="doc-section-label" style="font-weight:700; margin-bottom:10px; color:var(--accent-orange); text-transform: uppercase;">📁 ${esc(categoryName)}</div>`;
-      html += docsListHtml(docList, { adminMode });
-      html += '<div style="margin-top:20px;"></div>';
-    }
-  }
-
-
-  html += '<div class="doc-section-label" style="font-weight:700; margin-bottom:10px; color:var(--text-primary); text-transform: uppercase;">📋 Step Timeline Documents</div>';
-  html += stepDocs.length
-    ? docsListHtml(stepDocs, { adminMode })
-    : '<div class="empty-state" style="padding:15px"><p style="font-size:12px">No documents listed in FMS steps.</p></div>';
-
-  return html;
-}
+        return html;
+      }
 
       function infoGridHtml(c) {
         return [
@@ -2759,14 +2922,19 @@ function getFmsSteps(client) {
           renderAllCards();
           renderAccess();
           updateMsgBadge();
-          if (fmsLoadError || challanLoadError) {
-            const errs = [fmsLoadError && `FMS: ${fmsLoadError}`, challanLoadError && `Challan: ${challanLoadError}`].filter(Boolean).join(" | ");
+          if (fmsLoadError || challanLoadError || safetyLoadError || specLoadError) {
+            const errs = [
+              fmsLoadError && `FMS: ${fmsLoadError}`,
+              challanLoadError && `Challan: ${challanLoadError}`,
+              safetyLoadError && `Safety: ${safetyLoadError}`,
+              specLoadError && `Spec: ${specLoadError}`
+            ].filter(Boolean).join(" | ");
             setSyncState("err", `Synced partially. Errors: ${errs}`);
             toast("Sheet issue: " + errs, "error");
           } else {
             setSyncState(
               "",
-              `Last synced: ${new Date().toLocaleTimeString("en-IN")} · ${FMS_STEPS_DEF.length} FMS steps, ${challanRows.length} Challan rows`,
+              `Last synced: ${new Date().toLocaleTimeString("en-IN")} · ${FMS_STEPS_DEF.length} FMS steps, ${challanRows.length} Challan rows, ${safetyRows.length} Safety rows, ${specRows.length} Spec rows`,
             );
           }
         } catch (e) {
@@ -2823,6 +2991,13 @@ function getFmsSteps(client) {
         const kv = (label, val) =>
           `<div style="display:flex;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);font-size:12px"><span style="color:var(--text-muted);min-width:160px;flex-shrink:0">${label}</span><span style="color:var(--text-primary);word-break:break-all;font-family:'JetBrains Mono',monospace">${esc(String(val || "—"))}</span></div>`;
 
+        const specSection = !specRows.length
+          ? '<p style="color:var(--accent-red);font-size:13px">Specification Changes sheet not loaded or empty.</p>'
+          : [
+              kv("Total Spec Rows", specRows.length),
+              kv("Columns", Object.keys(specRows[0] || {}).join(" | ")),
+            ].join("");
+
         const challanSection = !challanRows.length
           ? '<p style="color:var(--accent-red);font-size:13px">Delivery Challan sheet not loaded or empty.</p>'
           : [
@@ -2830,7 +3005,16 @@ function getFmsSteps(client) {
               kv("Columns", Object.keys(challanRows[0] || {}).join(" | ")),
             ].join("");
 
+        const safetySection = !safetyRows.length
+          ? '<p style="color:var(--accent-red);font-size:13px">Daily Safety Check sheet not loaded or empty.</p>'
+          : [
+              kv("Total Safety Rows", safetyRows.length),
+              kv("Columns", Object.keys(safetyRows[0] || {}).join(" | ")),
+            ].join("");
+
         el.innerHTML = [
+          card("Specification Changes Sheet", specSection),
+          card("Daily Safety Check Sheet", safetySection),
           card("Delivery Challans Sheet", challanSection),
           card("Project Details Sheet", Object.keys(projectRows[0] || {}).join(" | ")),
         ].join("");
@@ -2885,6 +3069,14 @@ function getFmsSteps(client) {
         document.getElementById("d-challan").innerHTML = challanListHtml(challans, {
           adminMode: true,
         });
+
+        // Render Safety Checks (Admin)
+        const safetyChecks = getClientSafetyChecks(c);
+        document.getElementById("d-safety").innerHTML = safetyListHtml(safetyChecks);
+
+        // Render Specification Changes (Admin)
+        const specChanges = getClientSpecChanges(c);
+        document.getElementById("d-spec").innerHTML = specListHtml(specChanges);
 
         // Render Dashboard Tab Content
         const dashContainer = document.getElementById("tab-dashboard");
@@ -3028,6 +3220,14 @@ function getFmsSteps(client) {
         // Render Client Challans
         const challans = getClientChallans(c);
         document.getElementById("cc-challan-list").innerHTML = challanListHtml(challans);
+
+        // Render Safety Checks (Client Portal)
+        const safetyChecks = getClientSafetyChecks(c);
+        document.getElementById("cc-safety-list").innerHTML = safetyListHtml(safetyChecks);
+
+        // Render Specification Changes (Client Portal)
+        const specChanges = getClientSpecChanges(c);
+        document.getElementById("cc-spec-list").innerHTML = specListHtml(specChanges);
 
         document.getElementById("cc-info-grid").innerHTML = infoGridHtml(c);
         renderMsgsEl("cc-msgs", id);
