@@ -2296,12 +2296,12 @@
         return specChanges
           .map((sc) => {
             const date = gcol(sc, "Date", "Change Date") || "N/A";
-            const specificChange = gcol(sc, "Specific Change", "SpecificChange", "Change") || "—";
-            const costChange = gcol(sc, "Cost Change", "CostChange", "Cost") || "—";
-            const requestedBy = gcol(sc, "Requested By", "RequestedBy") || "—";
+            const specificChange = gcol(sc, "Specificchanges/additionalwork", "SpecificChange", "Change") || "—";
+            const costChange = gcol(sc, "Cost Change", "CostChange", "Costchange(ifany)") || "—";
+            const requestedBy = gcol(sc, "Requested/instructedby", "RequestedBy") || "—";
             const approvalStatus = gcol(sc, "Approval Status", "ApprovalStatus", "Status") || "Pending";
 
-            const specUpload = gcol(sc, "Upload (Specific Change)", "Upload Specific Change", "Upload(Specific Change)", "Upload");
+            const specUpload = gcol(sc, "Upload (Specific Change)", "Upload (Specific Changes)", "Upload(Specific Change)", "Upload");
             const costUpload = gcol(sc, "Upload (Cost Change)", "Upload Cost Change", "Upload(Cost Change)");
 
             const specDocs = extractUploadDocs(specUpload);
