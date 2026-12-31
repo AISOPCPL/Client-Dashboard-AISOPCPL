@@ -11,53 +11,54 @@
     />
     <!-- Lucide Professional Icon Library -->
     <script src="https://unpkg.com/lucide@latest"></script>
-   <style>
+    <style>
       :root {
-        /* Surfaces (100% Clean Light Corporate Theme) */
-        --bg-primary: #f8fafc;
+        /* Warm Light Surfaces */
+        --bg-primary: #fdf8f3;
         --bg-secondary: #ffffff;
-        --bg-tertiary: #f1f5f9;
+        --bg-tertiary: #f7efe6;
         --bg-card: #ffffff;
-        --bg-card-hover: #fffaf5;
+        --bg-card-hover: #fffaf4;
 
-        /* Brand & Accents */
-        --accent-orange: #ea580c;
-        --accent-orange-hover: #c2410c;
-        --accent-orange-soft: #fff7ed;
-        --accent-orange-glow: rgba(234, 88, 12, 0.14);
+        /* Expressive Warm Brand & Accents */
+        --accent-orange: #d9531e;
+        --accent-orange-hover: #b84214;
+        --accent-orange-soft: #fff1e6;
+        --accent-orange-glow: rgba(217, 83, 30, 0.18);
+        --gradient-warm: linear-gradient(135deg, #ea580c 0%, #f59e0b 100%);
+        --gradient-soft: linear-gradient(135deg, #fff7ed 0%, #fef3c7 100%);
 
         --accent-blue: #2563eb;
         --accent-blue-light: #3b82f6;
-        --accent-green: #16a34a;
-        --accent-green-soft: #f0fdf4;
-        --accent-amber: #d97706;
-        --accent-amber-soft: #fffbeb;
-        --accent-red: #dc2626;
+        --accent-green: #15803d;
+        --accent-green-soft: #ecfdf5;
+        --accent-amber: #b45309;
+        --accent-amber-soft: #fef3c7;
+        --accent-red: #b91c1c;
         --accent-red-soft: #fef2f2;
-        --accent-purple: #7c3aed;
-        --accent-purple-soft: #f5f3ff;
+        --accent-purple: #6d28d9;
+        --accent-purple-soft: #f3e8ff;
 
-        /* Typography */
-        --text-primary: #0f172a;
-        --text-secondary: #475569;
-        --text-muted: #64748b;
+        /* Warm Espresso Typography */
+        --text-primary: #2d1e16;
+        --text-secondary: #5c4638;
+        --text-muted: #8c7365;
 
-        /* Borders & Shadows */
-        --border: #e2e8f0;
-        --border-strong: #cbd5e1;
-        --border-accent: rgba(234, 88, 12, 0.35);
+        /* Warm Borders & Layered Shadows */
+        --border: #ede2d6;
+        --border-strong: #decbb8;
+        --border-accent: rgba(217, 83, 30, 0.4);
 
-        --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
-        --shadow-sm: 0 2px 6px -1px rgba(15, 23, 42, 0.05), 0 1px 3px -1px rgba(15, 23, 42, 0.03);
-        --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.07), 0 4px 10px -6px rgba(15, 23, 42, 0.03);
-        --shadow-lg: 0 20px 35px -10px rgba(15, 23, 42, 0.09);
-        --shadow-glow-orange: 0 8px 20px -4px rgba(234, 88, 12, 0.14);
-        --shadow-glow-blue: 0 8px 20px -4px rgba(15, 23, 42, 0.06);
+        --shadow-xs: 0 2px 4px rgba(120, 60, 20, 0.04);
+        --shadow-sm: 0 4px 12px -2px rgba(120, 60, 20, 0.06), 0 2px 6px -1px rgba(120, 60, 20, 0.04);
+        --shadow-md: 0 12px 28px -6px rgba(120, 60, 20, 0.09), 0 6px 12px -4px rgba(120, 60, 20, 0.04);
+        --shadow-lg: 0 24px 42px -12px rgba(120, 60, 20, 0.14);
+        --shadow-glow-orange: 0 10px 24px -4px rgba(217, 83, 30, 0.24);
 
-        --radius-sm: 8px;
-        --radius: 12px;
-        --radius-lg: 16px;
-        --transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        --radius-sm: 10px;
+        --radius: 16px;
+        --radius-lg: 22px;
+        --transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
       }
 
       * {
@@ -69,15 +70,18 @@
       body {
         font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         background: var(--bg-primary);
+        background-image:
+          radial-gradient(at 0% 0%, rgba(251, 191, 36, 0.08) 0px, transparent 50%),
+          radial-gradient(at 100% 100%, rgba(234, 88, 12, 0.06) 0px, transparent 50%);
+        background-attachment: fixed;
         color: var(--text-primary);
         min-height: 100vh;
         overflow-x: hidden;
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
-        line-height: 1.5;
+        line-height: 1.55;
       }
 
-      /* Icon utility alignment */
       .icon {
         width: 16px;
         height: 16px;
@@ -98,8 +102,8 @@
         stroke-width: 1.75;
       }
       .icon-xl {
-        width: 32px;
-        height: 32px;
+        width: 34px;
+        height: 34px;
         stroke-width: 1.5;
       }
 
@@ -109,40 +113,68 @@
       }
       .screen.active {
         display: flex;
+        animation: fadeSlideUp 0.35s cubic-bezier(0.22, 1, 0.36, 1);
       }
 
-      /* ── LOGIN SCREEN (Clean Soft Light) ────────────── */
+      @keyframes fadeSlideUp {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* ── LOGIN SCREEN ────────────── */
       #screen-login {
         align-items: center;
         justify-content: center;
         padding: 24px;
-        background-color: #f8fafc;
+        background-color: #fdf6ee;
         background-image:
-          radial-gradient(at 15% 15%, rgba(234, 88, 12, 0.08) 0px, transparent 45%),
-          radial-gradient(at 85% 85%, rgba(37, 99, 235, 0.06) 0px, transparent 45%);
+          radial-gradient(circle at 12% 18%, rgba(245, 158, 11, 0.18) 0px, transparent 42%),
+          radial-gradient(circle at 88% 82%, rgba(217, 83, 30, 0.16) 0px, transparent 46%),
+          radial-gradient(circle at 50% 50%, rgba(254, 243, 199, 0.5) 0px, transparent 60%);
       }
 
       .login-box {
-        background: var(--bg-card);
-        border: 1px solid var(--border);
-        border-radius: 20px;
-        padding: 40px 38px 42px;
+        background: rgba(255, 255, 255, 0.88);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border: 1px solid rgba(255, 255, 255, 0.9);
+        box-shadow: var(--shadow-lg), 0 0 0 1px var(--border);
+        border-radius: 26px;
+        padding: 38px 36px 40px;
         width: 100%;
-        max-width: 420px;
-        box-shadow: var(--shadow-lg);
+        max-width: 425px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .login-box::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 5px;
+        background: var(--gradient-warm);
       }
 
       .login-image {
-        margin-bottom: 26px;
+        margin-bottom: 24px;
         border-radius: var(--radius);
         overflow: hidden;
         border: 1px solid var(--border);
         background: var(--bg-tertiary);
+        box-shadow: var(--shadow-xs);
       }
 
       .login-image img {
         width: 100%;
-        max-height: 140px;
+        max-height: 145px;
         object-fit: cover;
         display: block;
       }
@@ -151,19 +183,19 @@
         display: grid;
         grid-template-columns: 1fr 1fr;
         background: var(--bg-tertiary);
-        border-radius: 10px;
-        padding: 4px;
+        border-radius: 12px;
+        padding: 5px;
         margin-bottom: 24px;
         border: 1px solid var(--border);
       }
 
       .role-tab {
-        padding: 9px 12px;
+        padding: 10px 12px;
         border: none;
         background: transparent;
         color: var(--text-secondary);
         cursor: pointer;
-        border-radius: 7px;
+        border-radius: 9px;
         font-size: 13px;
         font-weight: 600;
         transition: var(--transition);
@@ -177,7 +209,7 @@
       .role-tab.active {
         background: var(--bg-card);
         color: var(--accent-orange);
-        box-shadow: var(--shadow-xs);
+        box-shadow: var(--shadow-sm);
       }
 
       .form-group {
@@ -191,16 +223,16 @@
         color: var(--text-secondary);
         margin-bottom: 7px;
         text-transform: uppercase;
-        letter-spacing: 0.06em;
+        letter-spacing: 0.07em;
       }
 
       .form-group input,
       .form-group select,
       .form-group textarea {
         width: 100%;
-        padding: 11px 14px;
-        background: #f8fafc;
-        border: 1px solid var(--border-strong);
+        padding: 12px 15px;
+        background: #fcfaf7;
+        border: 1.5px solid var(--border-strong);
         border-radius: var(--radius-sm);
         color: var(--text-primary);
         font-size: 14px;
@@ -212,7 +244,7 @@
       .form-group input:hover,
       .form-group select:hover,
       .form-group textarea:hover {
-        border-color: var(--text-muted);
+        border-color: var(--accent-orange);
         background: #ffffff;
       }
 
@@ -221,7 +253,7 @@
       .form-group textarea:focus {
         background: #ffffff;
         border-color: var(--accent-orange);
-        box-shadow: 0 0 0 3px var(--accent-orange-glow);
+        box-shadow: 0 0 0 4px var(--accent-orange-glow);
       }
 
       /* ── BUTTONS ────────────────────────────────────── */
@@ -230,7 +262,7 @@
         align-items: center;
         justify-content: center;
         gap: 8px;
-        padding: 11px 18px;
+        padding: 12px 20px;
         border: 1px solid transparent;
         border-radius: var(--radius-sm);
         font-size: 13.5px;
@@ -242,69 +274,73 @@
       }
 
       .btn-primary {
-        background: var(--accent-orange);
+        background: var(--gradient-warm);
         color: #ffffff;
         width: 100%;
         margin-top: 6px;
-        box-shadow: 0 2px 6px rgba(234, 88, 12, 0.2);
+        box-shadow: var(--shadow-glow-orange);
+        border: none;
       }
 
       .btn-primary:hover {
-        background: var(--accent-orange-hover);
-        transform: translateY(-1px);
-        box-shadow: 0 6px 14px rgba(234, 88, 12, 0.25);
+        filter: brightness(1.06);
+        transform: translateY(-2px);
+        box-shadow: 0 14px 28px -6px rgba(217, 83, 30, 0.34);
       }
 
       .btn-primary:active {
-        transform: translateY(0);
+        transform: translateY(0) scale(0.98);
       }
 
       .btn-sm {
-        padding: 7px 14px;
+        padding: 8px 15px;
         font-size: 12.5px;
-        border-radius: 7px;
+        border-radius: 9px;
       }
 
       .btn-ghost {
         background: var(--bg-secondary);
         color: var(--text-secondary);
-        border: 1px solid var(--border);
+        border: 1.5px solid var(--border);
         box-shadow: var(--shadow-xs);
       }
 
       .btn-ghost:hover {
-        background: var(--bg-tertiary);
-        color: var(--text-primary);
-        border-color: var(--border-strong);
+        background: var(--accent-orange-soft);
+        color: var(--accent-orange);
+        border-color: var(--border-accent);
+        transform: translateY(-1px);
       }
 
-      /* ── ADMIN SHELL & LIGHT SIDEBAR ────────────────── */
+      /* ── ADMIN SHELL & WARM SIDEBAR ────────────────── */
       #screen-admin {
         flex-direction: row;
       }
 
       .sidebar {
-        width: 260px;
+        width: 268px;
         min-height: 100vh;
-        background: var(--bg-secondary);
+        background: rgba(255, 253, 250, 0.92);
+        backdrop-filter: blur(12px);
         border-right: 1px solid var(--border);
         display: flex;
         flex-direction: column;
-        padding: 22px 16px;
+        padding: 24px 18px;
         position: sticky;
         top: 0;
         height: 100vh;
         overflow-y: auto;
         flex-shrink: 0;
+        box-shadow: 4px 0 24px rgba(120, 60, 20, 0.03);
       }
 
       .sidebar-logo {
         display: flex;
         align-items: center;
         justify-content: center;
-        padding: 6px 0 18px;
-        margin-bottom: 12px;
-        border-bottom: 1px solid var(--border);
+        padding: 6px 0 20px;
+        margin-bottom: 14px;
+        border-bottom: 1px dashed var(--border-strong);
       }
 
       .sidebar-logo-img {
@@ -318,16 +354,16 @@
 
       .sidebar-logo .logo-icon,
       .logo-icon {
-        width: 38px;
-        height: 38px;
-        background: var(--accent-orange-soft);
-        color: var(--accent-orange);
-        border: 1px solid rgba(234, 88, 12, 0.2);
-        border-radius: 10px;
+        width: 40px;
+        height: 40px;
+        background: var(--gradient-warm);
+        color: #ffffff;
+        border-radius: 12px;
         display: flex;
         align-items: center;
         justify-content: center;
         flex-shrink: 0;
+        box-shadow: 0 6px 14px -3px rgba(217, 83, 30, 0.35);
       }
 
       .nav-section-label {
@@ -335,23 +371,23 @@
         font-weight: 700;
         color: var(--text-muted);
         text-transform: uppercase;
-        letter-spacing: 0.08em;
-        padding: 0 12px;
+        letter-spacing: 0.09em;
+        padding: 0 14px;
         margin-bottom: 8px;
       }
 
       .nav-item {
         display: flex;
         align-items: center;
-        gap: 11px;
-        padding: 10px 14px;
-        border-radius: var(--radius-sm);
+        gap: 12px;
+        padding: 11px 14px;
+        border-radius: 12px;
         cursor: pointer;
         color: var(--text-secondary);
         font-size: 13.5px;
         font-weight: 500;
         transition: var(--transition);
-        margin-bottom: 3px;
+        margin-bottom: 4px;
         border: 1px solid transparent;
         background: transparent;
         width: 100%;
@@ -362,13 +398,15 @@
       .nav-item:hover {
         background: var(--bg-tertiary);
         color: var(--text-primary);
+        transform: translateX(3px);
       }
 
       .nav-item.active {
-        background: var(--accent-orange-soft);
+        background: var(--gradient-soft);
         color: var(--accent-orange);
-        border-color: rgba(234, 88, 12, 0.16);
+        border-color: rgba(217, 83, 30, 0.22);
         font-weight: 600;
+        box-shadow: var(--shadow-xs);
       }
 
       .nav-item .nav-icon {
@@ -383,17 +421,17 @@
       .sidebar-footer {
         margin-top: auto;
         padding-top: 16px;
-        border-top: 1px solid var(--border);
+        border-top: 1px dashed var(--border-strong);
       }
 
       .admin-badge {
         display: flex;
         align-items: center;
         gap: 8px;
-        padding: 10px 12px;
+        padding: 10px 13px;
         background: var(--bg-primary);
         border: 1px solid var(--border);
-        border-radius: var(--radius-sm);
+        border-radius: 12px;
         font-size: 12.5px;
         color: var(--text-primary);
         font-weight: 600;
@@ -407,12 +445,12 @@
       .sidebar-footer .btn-ghost:hover {
         background: var(--accent-red-soft);
         color: var(--accent-red);
-        border-color: rgba(220, 38, 38, 0.25);
+        border-color: rgba(185, 28, 28, 0.25);
       }
 
       .main-content {
         flex: 1;
-        padding: 32px 40px;
+        padding: 36px 44px;
         overflow-y: auto;
         max-height: 100vh;
       }
@@ -425,6 +463,7 @@
 
       .admin-page.active {
         display: block;
+        animation: fadeSlideUp 0.3s ease;
       }
 
       .page-header {
@@ -432,35 +471,35 @@
         align-items: flex-start;
         justify-content: space-between;
         gap: 16px;
-        margin-bottom: 24px;
+        margin-bottom: 26px;
       }
 
       .page-header h1 {
-        font-size: 24px;
+        font-size: 27px;
         font-weight: 700;
-        letter-spacing: -0.025em;
+        letter-spacing: -0.03em;
         color: var(--text-primary);
       }
 
       .page-header p {
         color: var(--text-muted);
         font-size: 13.5px;
-        margin-top: 3px;
+        margin-top: 4px;
       }
 
-      /* ── KPI STAT CARDS ─────────────────────────────── */
+      /* ── EXPRESSIVE KPI STAT CARDS ─────────────────── */
       .stats-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-        gap: 18px;
-        margin-bottom: 32px;
+        grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+        gap: 20px;
+        margin-bottom: 34px;
       }
 
       .stat-card {
         background: var(--bg-card);
         border: 1px solid var(--border);
-        border-radius: var(--radius);
-        padding: 22px 24px;
+        border-radius: var(--radius-lg);
+        padding: 24px 26px;
         position: relative;
         box-shadow: var(--shadow-sm);
         transition: var(--transition);
@@ -468,7 +507,7 @@
       }
 
       .stat-card:hover {
-        transform: translateY(-2px);
+        transform: translateY(-4px);
         box-shadow: var(--shadow-md);
         border-color: var(--border-strong);
       }
@@ -479,28 +518,47 @@
         top: 0;
         left: 0;
         right: 0;
-        height: 3px;
+        height: 4px;
       }
 
-      .stat-card.blue::before { background: var(--accent-orange); }
-      .stat-card.green::before { background: var(--accent-green); }
-      .stat-card.amber::before { background: var(--accent-amber); }
-      .stat-card.purple::before { background: var(--accent-purple); }
+      .stat-card::after {
+        content: "";
+        position: absolute;
+        right: -24px;
+        bottom: -24px;
+        width: 90px;
+        height: 90px;
+        border-radius: 50%;
+        opacity: 0.08;
+        pointer-events: none;
+      }
+
+      .stat-card.blue::before { background: var(--gradient-warm); }
+      .stat-card.blue::after { background: var(--accent-orange); }
+
+      .stat-card.green::before { background: linear-gradient(90deg, #15803d, #22c55e); }
+      .stat-card.green::after { background: var(--accent-green); }
+
+      .stat-card.amber::before { background: linear-gradient(90deg, #b45309, #f59e0b); }
+      .stat-card.amber::after { background: var(--accent-amber); }
+
+      .stat-card.purple::before { background: linear-gradient(90deg, #6d28d9, #a78bfa); }
+      .stat-card.purple::after { background: var(--accent-purple); }
 
       .stat-label {
         font-size: 11px;
         font-weight: 700;
         text-transform: uppercase;
-        letter-spacing: 0.07em;
+        letter-spacing: 0.08em;
         color: var(--text-muted);
         margin-bottom: 10px;
       }
 
       .stat-value {
-        font-size: 34px;
+        font-size: 38px;
         font-weight: 700;
-        letter-spacing: -0.03em;
-        line-height: 1.1;
+        letter-spacing: -0.04em;
+        line-height: 1.05;
         font-variant-numeric: tabular-nums;
       }
 
@@ -513,37 +571,56 @@
       .client-grid {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-        gap: 18px;
+        gap: 20px;
       }
 
       .client-card {
         background: var(--bg-card);
         border: 1px solid var(--border);
-        border-radius: var(--radius);
-        padding: 20px;
+        border-radius: var(--radius-lg);
+        padding: 22px;
         cursor: pointer;
         transition: var(--transition);
         position: relative;
         box-shadow: var(--shadow-sm);
+        overflow: hidden;
+      }
+
+      .client-card::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 3px;
+        background: var(--gradient-warm);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.3s ease;
       }
 
       .client-card:hover {
         border-color: var(--border-accent);
-        transform: translateY(-2px);
+        transform: translateY(-4px);
         box-shadow: var(--shadow-md);
+        background: var(--bg-card-hover);
+      }
+
+      .client-card:hover::after {
+        transform: scaleX(1);
       }
 
       .client-card-header {
         display: flex;
         align-items: flex-start;
         gap: 14px;
-        margin-bottom: 16px;
+        margin-bottom: 18px;
       }
 
       .client-avatar {
-        width: 46px;
-        height: 46px;
-        border-radius: 10px;
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -551,13 +628,14 @@
         font-size: 15px;
         flex-shrink: 0;
         border: 1px solid var(--border);
+        box-shadow: var(--shadow-xs);
       }
 
       .client-avatar img {
         width: 100%;
         height: 100%;
         object-fit: contain;
-        border-radius: 8px;
+        border-radius: 10px;
       }
 
       .client-card-info {
@@ -566,8 +644,8 @@
       }
 
       .client-card-info h3 {
-        font-size: 15px;
-        font-weight: 600;
+        font-size: 15.5px;
+        font-weight: 700;
         color: var(--text-primary);
         margin-bottom: 2px;
         white-space: nowrap;
@@ -587,18 +665,18 @@
         font-family: "JetBrains Mono", monospace;
         font-size: 11px;
         font-weight: 600;
-        color: var(--text-secondary);
-        background: var(--bg-tertiary);
-        border: 1px solid var(--border);
-        padding: 2px 8px;
-        border-radius: 6px;
-        margin-top: 6px;
+        color: var(--accent-orange);
+        background: var(--accent-orange-soft);
+        border: 1px solid rgba(217, 83, 30, 0.2);
+        padding: 2px 9px;
+        border-radius: 999px;
+        margin-top: 7px;
         display: inline-block;
       }
 
       .card-status {
         margin-left: auto;
-        padding: 4px 10px;
+        padding: 5px 11px;
         border-radius: 999px;
         font-size: 11px;
         font-weight: 600;
@@ -611,47 +689,63 @@
       .status-active {
         background: var(--accent-orange-soft);
         color: var(--accent-orange);
-        border: 1px solid rgba(234, 88, 12, 0.22);
+        border: 1px solid rgba(217, 83, 30, 0.25);
       }
 
       .status-pending {
         background: var(--accent-amber-soft);
         color: var(--accent-amber);
-        border: 1px solid rgba(217, 119, 6, 0.22);
+        border: 1px solid rgba(180, 83, 9, 0.25);
       }
 
       .status-completed {
         background: var(--accent-green-soft);
         color: var(--accent-green);
-        border: 1px solid rgba(22, 163, 74, 0.22);
+        border: 1px solid rgba(21, 128, 61, 0.25);
       }
 
       .fms-mini {
         display: flex;
-        gap: 5px;
-        margin-bottom: 14px;
+        gap: 6px;
+        margin-bottom: 12px;
         flex-wrap: wrap;
       }
 
       .fms-step-dot {
-        height: 6px;
+        height: 7px;
         flex: 1;
         border-radius: 999px;
         min-width: 18px;
-        background: #e2e8f0;
+        background: #ede2d6;
+        transition: var(--transition);
       }
 
-      .fms-step-dot.done { background: var(--accent-green); }
-      .fms-step-dot.active { background: var(--accent-orange); }
+      .fms-step-dot.done { background: linear-gradient(90deg, #16a34a, #22c55e); }
+      .fms-step-dot.active { background: var(--gradient-warm); }
+
+      .progress-track {
+        width: 100%;
+        background: #ede2d6;
+        height: 6px;
+        border-radius: 99px;
+        margin-bottom: 12px;
+        overflow: hidden;
+      }
+      .progress-fill {
+        height: 100%;
+        background: var(--gradient-warm);
+        border-radius: 99px;
+        transition: width 0.4s ease;
+      }
 
       .card-footer {
         display: flex;
         align-items: center;
         justify-content: space-between;
         font-size: 12px;
-        font-weight: 500;
+        font-weight: 600;
         color: var(--text-muted);
-        border-top: 1px solid var(--border);
+        border-top: 1px dashed var(--border-strong);
         padding-top: 12px;
       }
 
@@ -662,50 +756,10 @@
         font-family: "JetBrains Mono", monospace;
         font-size: 11px;
         color: var(--text-secondary);
-        padding: 3px 8px;
+        padding: 3px 9px;
         border-radius: 999px;
         background: var(--bg-tertiary);
         border: 1px solid var(--border);
-      }
-
-      .sync-bar {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        padding: 11px 16px;
-        background: var(--bg-secondary);
-        border: 1px solid var(--border);
-        border-radius: var(--radius-sm);
-        font-size: 12.5px;
-        font-weight: 500;
-        color: var(--text-secondary);
-        margin-bottom: 24px;
-        box-shadow: var(--shadow-xs);
-      }
-
-      .sync-dot {
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: var(--accent-green);
-        flex-shrink: 0;
-        box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.15);
-      }
-
-      .sync-dot.spin {
-        background: var(--accent-amber);
-        box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.15);
-        animation: blink 1s infinite;
-      }
-
-      .sync-dot.err {
-        background: var(--accent-red);
-        box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15);
-      }
-
-      @keyframes blink {
-        0%, 100% { opacity: 1; }
-        50% { opacity: 0.35; }
       }
 
       /* ── DETAIL SCREEN & TIMELINE ───────────────────── */
@@ -714,9 +768,10 @@
       }
 
       .detail-header {
-        background: var(--bg-secondary);
+        background: rgba(255, 253, 250, 0.92);
+        backdrop-filter: blur(12px);
         border-bottom: 1px solid var(--border);
-        padding: 16px 32px;
+        padding: 18px 34px;
         display: flex;
         align-items: center;
         gap: 16px;
@@ -732,9 +787,9 @@
         font-weight: 600;
         cursor: pointer;
         background: var(--bg-primary);
-        border: 1px solid var(--border-strong);
+        border: 1.5px solid var(--border-strong);
         border-radius: var(--radius-sm);
-        padding: 8px 14px;
+        padding: 8px 15px;
         color: var(--text-primary);
         font-family: inherit;
         transition: var(--transition);
@@ -742,14 +797,15 @@
 
       .back-btn:hover {
         color: var(--accent-orange);
-        border-color: var(--border-accent);
+        border-color: var(--accent-orange);
         background: var(--accent-orange-soft);
+        transform: translateX(-2px);
       }
 
       .detail-title {
-        font-size: 19px;
+        font-size: 20px;
         font-weight: 700;
-        letter-spacing: -0.02em;
+        letter-spacing: -0.025em;
       }
 
       .detail-subtitle {
@@ -760,14 +816,14 @@
 
       .detail-body {
         display: grid;
-        grid-template-columns: 1fr 370px;
+        grid-template-columns: 1fr 380px;
         gap: 0;
         flex: 1;
         overflow: hidden;
       }
 
       .detail-main {
-        padding: 28px 34px;
+        padding: 30px 36px;
         overflow-y: auto;
       }
 
@@ -783,22 +839,23 @@
         display: flex;
         flex-direction: column;
         position: relative;
-        padding-left: 36px;
+        padding-left: 40px;
       }
 
       .fms-timeline::before {
         content: "";
         position: absolute;
-        left: 12px;
-        top: 6px;
-        bottom: 6px;
-        width: 2px;
-        background: var(--border-strong);
+        left: 13px;
+        top: 8px;
+        bottom: 8px;
+        width: 3px;
+        border-radius: 999px;
+        background: linear-gradient(180deg, #f59e0b 0%, #ede2d6 100%);
       }
 
       .fms-timeline-item {
         position: relative;
-        padding-bottom: 18px;
+        padding-bottom: 20px;
       }
       .fms-timeline-item:last-child {
         padding-bottom: 0;
@@ -806,10 +863,10 @@
 
       .fms-dot {
         position: absolute;
-        left: -36px;
-        top: 4px;
-        width: 26px;
-        height: 26px;
+        left: -40px;
+        top: 6px;
+        width: 28px;
+        height: 28px;
         border-radius: 50%;
         border: 2px solid var(--border-strong);
         background: var(--bg-secondary);
@@ -819,16 +876,17 @@
         font-size: 11px;
         font-weight: 700;
         z-index: 1;
+        box-shadow: var(--shadow-xs);
       }
 
       .fms-dot.done {
-        background: var(--accent-green);
-        border-color: var(--accent-green);
+        background: linear-gradient(135deg, #15803d, #22c55e);
+        border-color: #16a34a;
         color: #ffffff;
       }
 
       .fms-dot.active {
-        background: var(--accent-orange);
+        background: var(--gradient-warm);
         border-color: var(--accent-orange);
         color: #ffffff;
         animation: pulse-ring 2s infinite;
@@ -841,29 +899,34 @@
       }
 
       @keyframes pulse-ring {
-        0%, 100% { box-shadow: 0 0 0 0 rgba(234, 88, 12, 0.35); }
-        50% { box-shadow: 0 0 0 7px rgba(234, 88, 12, 0); }
+        0%, 100% { box-shadow: 0 0 0 0 rgba(217, 83, 30, 0.35); }
+        50% { box-shadow: 0 0 0 9px rgba(217, 83, 30, 0); }
       }
 
       .fms-content {
         background: var(--bg-card);
         border: 1px solid var(--border);
         border-radius: var(--radius);
-        padding: 16px 20px;
+        padding: 18px 22px;
         box-shadow: var(--shadow-xs);
         transition: var(--transition);
       }
 
+      .fms-content:hover {
+        box-shadow: var(--shadow-sm);
+        transform: translateX(3px);
+      }
+
       .fms-content.active-step {
-        border-color: var(--accent-orange);
-        border-left-width: 4px;
+        border-color: rgba(217, 83, 30, 0.45);
+        border-left: 5px solid var(--accent-orange);
+        background: linear-gradient(90deg, #fffaf5 0%, #ffffff 40%);
         box-shadow: var(--shadow-sm);
       }
 
       .fms-content.done-step {
-        border-color: rgba(22, 163, 74, 0.3);
-        border-left-width: 4px;
-        border-left-color: var(--accent-green);
+        border-color: rgba(21, 128, 61, 0.28);
+        border-left: 5px solid var(--accent-green);
       }
 
       .fms-step-header {
@@ -875,14 +938,14 @@
       }
 
       .fms-step-name {
-        font-size: 14.5px;
-        font-weight: 600;
+        font-size: 15px;
+        font-weight: 700;
         color: var(--text-primary);
       }
 
       .fms-step-badge {
         font-size: 11px;
-        padding: 3px 10px;
+        padding: 4px 11px;
         border-radius: 999px;
         font-weight: 600;
         white-space: nowrap;
@@ -903,14 +966,14 @@
       .doc-list {
         display: flex;
         flex-direction: column;
-        gap: 10px;
+        gap: 12px;
       }
 
       .doc-item {
         display: flex;
         align-items: center;
-        gap: 12px;
-        padding: 13px 16px;
+        gap: 14px;
+        padding: 14px 18px;
         background: var(--bg-card);
         border: 1px solid var(--border);
         border-radius: var(--radius);
@@ -924,19 +987,20 @@
         border-color: var(--border-accent);
         background: var(--bg-card-hover);
         box-shadow: var(--shadow-sm);
-        transform: translateY(-1px);
+        transform: translateY(-2px);
       }
 
       .doc-icon {
-        width: 40px;
-        height: 40px;
-        border-radius: var(--radius-sm);
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
         display: flex;
         align-items: center;
         justify-content: center;
         flex-shrink: 0;
-        background: var(--accent-orange-soft);
+        background: var(--gradient-soft);
         color: var(--accent-orange);
+        border: 1px solid rgba(217, 83, 30, 0.15);
       }
 
       .doc-info {
@@ -959,7 +1023,7 @@
       .doc-viewer-badge {
         font-size: 11px;
         font-weight: 600;
-        padding: 5px 11px;
+        padding: 5px 12px;
         background: var(--bg-tertiary);
         border: 1px solid var(--border);
         border-radius: 999px;
@@ -976,7 +1040,7 @@
         text-transform: uppercase;
         letter-spacing: 0.08em;
         color: var(--text-muted);
-        margin: 8px 0 10px;
+        margin: 10px 0 10px;
         display: flex;
         align-items: center;
         gap: 6px;
@@ -986,7 +1050,7 @@
       .info-grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 16px;
+        gap: 18px;
         margin-bottom: 24px;
       }
 
@@ -994,7 +1058,7 @@
         background: var(--bg-card);
         border: 1px solid var(--border);
         border-radius: var(--radius);
-        padding: 18px 20px;
+        padding: 20px 22px;
         box-shadow: var(--shadow-xs);
       }
 
@@ -1002,14 +1066,14 @@
         font-size: 11px;
         font-weight: 700;
         text-transform: uppercase;
-        letter-spacing: 0.07em;
+        letter-spacing: 0.08em;
         color: var(--text-muted);
         margin-bottom: 6px;
       }
 
       .info-value {
-        font-size: 15px;
-        font-weight: 600;
+        font-size: 15.5px;
+        font-weight: 700;
         color: var(--text-primary);
         word-break: break-word;
       }
@@ -1019,7 +1083,7 @@
         background: var(--bg-card);
         border: 1px solid var(--border);
         border-radius: var(--radius);
-        padding: 20px;
+        padding: 22px;
         box-shadow: var(--shadow-xs);
       }
 
@@ -1041,17 +1105,17 @@
         text-align: left;
         font-size: 11px;
         text-transform: uppercase;
-        letter-spacing: 0.06em;
+        letter-spacing: 0.07em;
         color: var(--text-secondary);
         background: var(--bg-tertiary);
         font-weight: 700;
-        padding: 12px 14px;
-        border-bottom: 1px solid var(--border-strong);
+        padding: 13px 16px;
+        border-bottom: 1.5px solid var(--border-strong);
         white-space: nowrap;
       }
 
       .po-table td {
-        padding: 12px 14px;
+        padding: 13px 16px;
         border-bottom: 1px solid var(--border);
         vertical-align: top;
         font-weight: 500;
@@ -1059,7 +1123,7 @@
       }
 
       .po-table tr:last-child td { border-bottom: none; }
-      .po-table tbody tr:hover { background: #f8fafc; }
+      .po-table tbody tr:hover { background: var(--bg-card-hover); }
 
       .po-empty {
         text-align: center;
@@ -1088,10 +1152,10 @@
       }
 
       .messages-header {
-        padding: 16px 20px;
+        padding: 18px 22px;
         border-bottom: 1px solid var(--border);
-        font-size: 13.5px;
-        font-weight: 600;
+        font-size: 14px;
+        font-weight: 700;
         display: flex;
         align-items: center;
         gap: 8px;
@@ -1101,11 +1165,11 @@
       .messages-list {
         flex: 1;
         overflow-y: auto;
-        padding: 16px;
+        padding: 18px;
         display: flex;
         flex-direction: column;
-        gap: 12px;
-        background: var(--bg-primary);
+        gap: 14px;
+        background: #fcf7f2;
       }
 
       .message-bubble {
@@ -1127,8 +1191,8 @@
         gap: 4px;
       }
       .bubble-text {
-        padding: 10px 14px;
-        border-radius: 12px;
+        padding: 11px 15px;
+        border-radius: 16px;
         font-size: 13px;
         line-height: 1.5;
         box-shadow: var(--shadow-xs);
@@ -1142,7 +1206,7 @@
       }
 
       .message-bubble.client .bubble-text {
-        background: var(--accent-orange);
+        background: var(--gradient-warm);
         color: #ffffff;
         border-bottom-right-radius: 4px;
       }
@@ -1156,23 +1220,23 @@
       .message-bubble.admin .bubble-time { text-align: left; }
 
       .messages-input {
-        padding: 12px 16px;
+        padding: 14px 16px;
         border-top: 1px solid var(--border);
         background: var(--bg-secondary);
         display: flex;
-        gap: 8px;
+        gap: 10px;
         align-items: flex-end;
       }
 
       .messages-input textarea {
         flex: 1;
         resize: none;
-        min-height: 40px;
+        min-height: 42px;
         max-height: 90px;
-        padding: 10px 12px;
+        padding: 11px 14px;
         background: var(--bg-primary);
-        border: 1px solid var(--border-strong);
-        border-radius: var(--radius-sm);
+        border: 1.5px solid var(--border-strong);
+        border-radius: 12px;
         color: var(--text-primary);
         font-size: 13px;
         font-family: inherit;
@@ -1183,14 +1247,15 @@
       .messages-input textarea:focus {
         border-color: var(--accent-orange);
         background: var(--bg-secondary);
+        box-shadow: 0 0 0 3px var(--accent-orange-glow);
       }
 
       .send-btn {
-        width: 40px;
-        height: 40px;
-        background: var(--accent-orange);
+        width: 42px;
+        height: 42px;
+        background: var(--gradient-warm);
         border: none;
-        border-radius: var(--radius-sm);
+        border-radius: 12px;
         color: #ffffff;
         cursor: pointer;
         display: flex;
@@ -1198,16 +1263,20 @@
         justify-content: center;
         flex-shrink: 0;
         transition: var(--transition);
+        box-shadow: 0 4px 12px rgba(217, 83, 30, 0.25);
       }
 
-      .send-btn:hover { background: var(--accent-orange-hover); }
+      .send-btn:hover {
+        filter: brightness(1.08);
+        transform: translateY(-1px);
+      }
 
       .msg-readonly-note {
-        padding: 9px 16px;
+        padding: 10px 16px;
         background: var(--accent-amber-soft);
-        border-top: 1px solid rgba(217, 119, 6, 0.2);
+        border-top: 1px solid rgba(180, 83, 9, 0.18);
         font-size: 11px;
-        font-weight: 500;
+        font-weight: 600;
         color: var(--accent-amber);
         text-align: center;
         display: flex;
@@ -1216,16 +1285,17 @@
         gap: 6px;
       }
 
-      /* ── CLIENT PORTAL (Clean Light Header) ─────────── */
+      /* ── CLIENT PORTAL ─────────── */
       #screen-client {
         flex-direction: column;
         background: var(--bg-primary);
       }
 
       .portal-header {
-        background: var(--bg-secondary);
+        background: rgba(255, 253, 250, 0.92);
+        backdrop-filter: blur(12px);
         border-bottom: 1px solid var(--border);
-        padding: 16px 32px;
+        padding: 16px 34px;
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -1238,7 +1308,7 @@
         gap: 12px;
       }
       .portal-logo h1 {
-        font-size: 16px;
+        font-size: 17px;
         font-weight: 700;
         letter-spacing: -0.02em;
         color: var(--text-primary);
@@ -1249,21 +1319,21 @@
         align-items: center;
         gap: 12px;
         font-size: 13.5px;
-        font-weight: 500;
+        font-weight: 600;
         color: var(--text-secondary);
       }
 
       .portal-user .avatar {
-        width: 34px;
-        height: 34px;
-        border-radius: var(--radius-sm);
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
         display: flex;
         align-items: center;
         justify-content: center;
         font-weight: 700;
         font-size: 12px;
         overflow: hidden;
-        background: var(--accent-orange);
+        background: var(--gradient-warm);
         color: #ffffff;
         border: 1px solid var(--border);
       }
@@ -1278,12 +1348,12 @@
         display: flex;
         align-items: center;
         gap: 18px;
-        margin-bottom: 28px;
-        padding: 20px 24px;
-        background: var(--bg-card);
+        margin-bottom: 30px;
+        padding: 22px 26px;
+        background: linear-gradient(120deg, #ffffff 0%, #fff7ed 100%);
         border: 1px solid var(--border);
-        border-left: 4px solid var(--accent-orange);
-        border-radius: var(--radius);
+        border-left: 5px solid var(--accent-orange);
+        border-radius: var(--radius-lg);
         box-shadow: var(--shadow-sm);
       }
 
@@ -1291,13 +1361,13 @@
         height: 52px;
         max-width: 160px;
         object-fit: contain;
-        border-radius: 6px;
+        border-radius: 8px;
       }
 
       .portal-client-logo-banner .logo-fallback {
-        width: 52px;
-        height: 52px;
-        border-radius: 10px;
+        width: 54px;
+        height: 54px;
+        border-radius: 14px;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -1306,7 +1376,7 @@
       }
 
       .portal-client-logo-banner .banner-text h3 {
-        font-size: 17px;
+        font-size: 18px;
         font-weight: 700;
         margin-bottom: 2px;
       }
@@ -1318,30 +1388,30 @@
 
       .portal-body {
         flex: 1;
-        padding: 36px 32px;
+        padding: 38px 34px;
         max-width: 1180px;
         width: 100%;
         margin: 0 auto;
       }
 
-      .portal-welcome { margin-bottom: 22px; }
+      .portal-welcome { margin-bottom: 24px; }
       .portal-welcome h2 {
-        font-size: 24px;
+        font-size: 26px;
         font-weight: 700;
-        letter-spacing: -0.02em;
+        letter-spacing: -0.025em;
         margin-bottom: 4px;
       }
       .portal-welcome p { color: var(--text-muted); font-size: 14px; }
 
       .cards-list {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-        gap: 18px;
+        grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
+        gap: 20px;
       }
 
       .portal-card {
-        border-radius: var(--radius);
-        padding: 20px;
+        border-radius: var(--radius-lg);
+        padding: 22px;
         position: relative;
         overflow: hidden;
         transition: var(--transition);
@@ -1355,18 +1425,17 @@
 
       .portal-card.unlocked {
         background: var(--bg-card);
-        border: 1px solid var(--border-accent);
+        border: 1.5px solid var(--border-accent);
         cursor: pointer;
         box-shadow: var(--shadow-sm);
       }
 
       .portal-card.unlocked:hover {
-        transform: translateY(-2px);
+        transform: translateY(-4px);
         border-color: var(--accent-orange);
         box-shadow: var(--shadow-glow-orange), var(--shadow-md);
       }
 
-      /* Soft Light Frosted Lock Overlay (No Dark Box) */
       .lock-overlay {
         position: absolute;
         inset: 0;
@@ -1374,9 +1443,9 @@
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        background: rgba(255, 255, 255, 0.82);
-        backdrop-filter: blur(4px);
-        border-radius: var(--radius);
+        background: rgba(253, 248, 243, 0.84);
+        backdrop-filter: blur(5px);
+        border-radius: var(--radius-lg);
         gap: 8px;
         color: var(--text-secondary);
       }
@@ -1387,27 +1456,27 @@
         color: var(--text-secondary);
       }
 
-      /* ── TABS & MISC ────────────────────────────────── */
+      /* ── PILL TABS & MISC ───────────────────────────── */
       #screen-client-card { flex-direction: column; }
 
       .tab-bar {
         display: flex;
         flex-wrap: wrap;
-        gap: 4px;
+        gap: 5px;
         background: var(--bg-tertiary);
         border: 1px solid var(--border);
-        border-radius: 10px;
-        padding: 4px;
-        margin-bottom: 24px;
+        border-radius: 999px;
+        padding: 5px;
+        margin-bottom: 26px;
         width: fit-content;
       }
 
       .tab {
-        padding: 8px 15px;
+        padding: 8px 16px;
         border: none;
         background: transparent;
         color: var(--text-secondary);
-        border-radius: 7px;
+        border-radius: 999px;
         cursor: pointer;
         font-size: 13px;
         font-weight: 600;
@@ -1418,29 +1487,33 @@
       .tab.active {
         background: var(--bg-card);
         color: var(--accent-orange);
-        box-shadow: var(--shadow-xs);
+        box-shadow: var(--shadow-sm);
       }
 
       .tab:hover:not(.active) {
         color: var(--text-primary);
-        background: rgba(255, 255, 255, 0.65);
+        background: rgba(255, 255, 255, 0.6);
       }
 
       .tab-panel { display: none; }
-      .tab-panel.active { display: block; }
+      .tab-panel.active {
+        display: block;
+        animation: fadeSlideUp 0.25s ease;
+      }
 
       .empty-state {
         text-align: center;
-        padding: 48px 20px;
+        padding: 52px 24px;
         color: var(--text-muted);
         background: var(--bg-card);
-        border: 1px dashed var(--border-strong);
-        border-radius: var(--radius);
+        border: 1.5px dashed var(--border-strong);
+        border-radius: var(--radius-lg);
       }
 
       .empty-state .ei {
         margin-bottom: 12px;
-        color: var(--text-muted);
+        color: var(--accent-orange);
+        opacity: 0.7;
         display: flex;
         justify-content: center;
       }
@@ -1449,26 +1522,26 @@
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        padding: 7px 12px;
+        padding: 7px 14px;
         background: var(--accent-amber-soft);
-        border: 1px solid rgba(217, 119, 6, 0.28);
-        border-radius: var(--radius-sm);
+        border: 1px solid rgba(180, 83, 9, 0.24);
+        border-radius: 999px;
         font-size: 12px;
         font-weight: 600;
         color: var(--accent-amber);
         margin-bottom: 16px;
       }
 
-      /* Clean White Toast Notification */
       .toast {
         position: fixed;
-        bottom: 24px;
-        right: 24px;
+        bottom: 26px;
+        right: 26px;
         background: var(--bg-secondary);
         color: var(--text-primary);
         border: 1px solid var(--border);
-        border-radius: 10px;
-        padding: 12px 18px;
+        border-left: 4px solid var(--accent-orange);
+        border-radius: 14px;
+        padding: 13px 20px;
         font-size: 13px;
         font-weight: 600;
         display: flex;
@@ -1482,30 +1555,32 @@
       }
 
       .toast.show { transform: translateY(0); opacity: 1; }
+      .toast.success { border-left-color: var(--accent-green); }
       .toast.success .toast-icon { color: var(--accent-green); }
+      .toast.error { border-left-color: var(--accent-red); }
       .toast.error .toast-icon { color: var(--accent-red); }
 
       .badge-count {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        min-width: 20px;
-        height: 20px;
+        min-width: 21px;
+        height: 21px;
         border-radius: 999px;
-        background: var(--accent-orange);
+        background: var(--gradient-warm);
         color: #ffffff;
         font-size: 11px;
         font-weight: 700;
         padding: 0 6px;
+        box-shadow: 0 2px 6px rgba(217, 83, 30, 0.3);
       }
 
-      /* Soft Light Modal Overlay */
       .modal-overlay {
         display: none;
         position: fixed;
         inset: 0;
-        background: rgba(241, 245, 249, 0.72);
-        backdrop-filter: blur(4px);
+        background: rgba(120, 60, 20, 0.16);
+        backdrop-filter: blur(6px);
         z-index: 1000;
         align-items: center;
         justify-content: center;
@@ -1518,25 +1593,25 @@
         background: var(--bg-card);
         border: 1px solid var(--border);
         border-radius: var(--radius-lg);
-        padding: 28px 32px;
+        padding: 30px 34px;
         width: 100%;
-        max-width: 420px;
+        max-width: 430px;
         position: relative;
         box-shadow: var(--shadow-lg);
       }
 
-      .modal-box h2 { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+      .modal-box h2 { font-size: 19px; font-weight: 700; margin-bottom: 4px; }
       .modal-sub { font-size: 13px; color: var(--text-muted); margin-bottom: 22px; }
 
       .modal-close {
         position: absolute;
         top: 16px;
         right: 16px;
-        width: 30px;
-        height: 30px;
+        width: 32px;
+        height: 32px;
         border: 1px solid var(--border);
         background: var(--bg-tertiary);
-        border-radius: var(--radius-sm);
+        border-radius: 50%;
         cursor: pointer;
         color: var(--text-secondary);
         display: flex;
@@ -1544,7 +1619,7 @@
         justify-content: center;
         transition: var(--transition);
       }
-      .modal-close:hover { background: var(--border); color: var(--text-primary); }
+      .modal-close:hover { background: var(--accent-orange-soft); color: var(--accent-orange); }
 
       .modal-actions {
         display: flex;
@@ -1557,15 +1632,16 @@
         background: var(--bg-card);
         border: 1px solid var(--border);
         border-radius: var(--radius);
-        padding: 20px;
-        margin-bottom: 14px;
+        padding: 22px;
+        margin-bottom: 16px;
         box-shadow: var(--shadow-xs);
         transition: var(--transition);
       }
 
       .challan-card:hover {
         box-shadow: var(--shadow-sm);
-        border-color: var(--border-strong);
+        border-color: var(--border-accent);
+        transform: translateY(-2px);
       }
 
       .challan-header {
@@ -1573,13 +1649,13 @@
         justify-content: space-between;
         align-items: center;
         margin-bottom: 12px;
-        border-bottom: 1px solid var(--border);
+        border-bottom: 1px dashed var(--border-strong);
         padding-bottom: 10px;
       }
 
       .challan-title {
-        font-size: 14px;
-        font-weight: 600;
+        font-size: 14.5px;
+        font-weight: 700;
         color: var(--accent-orange);
         display: inline-flex;
         align-items: center;
@@ -1587,17 +1663,46 @@
       }
       .challan-date {
         font-size: 12px;
-        font-weight: 500;
+        font-weight: 600;
         color: var(--text-muted);
         display: inline-flex;
         align-items: center;
         gap: 5px;
       }
 
-      ::-webkit-scrollbar { width: 6px; height: 6px; }
+      .filter-bar {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 22px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .filter-bar input,
+      .filter-bar select {
+        padding: 10px 14px;
+        border: 1.5px solid var(--border-strong);
+        border-radius: var(--radius-sm);
+        background: #fff;
+        color: var(--text-primary);
+        font-family: inherit;
+        font-size: 13.5px;
+        outline: none;
+        transition: var(--transition);
+      }
+      .filter-bar input {
+        flex: 1;
+        min-width: 220px;
+      }
+      .filter-bar input:focus,
+      .filter-bar select:focus {
+        border-color: var(--accent-orange);
+        box-shadow: 0 0 0 3px var(--accent-orange-glow);
+      }
+
+      ::-webkit-scrollbar { width: 7px; height: 7px; }
       ::-webkit-scrollbar-track { background: transparent; }
       ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; }
-      ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+      ::-webkit-scrollbar-thumb:hover { background: var(--accent-orange); }
 
       @media (max-width: 960px) {
         .detail-body {
@@ -1610,14 +1715,29 @@
           height: 440px;
         }
         .main-content {
-          padding: 20px;
+          padding: 22px;
+        }
+        .tab-bar {
+          border-radius: var(--radius);
+        }
+      }
+
+      @media print {
+        .detail-sidebar, .back-btn, .tab-bar, .no-print {
+          display: none !important;
+        }
+        .detail-body {
+          grid-template-columns: 1fr !important;
+        }
+        .tab-panel {
+          display: block !important;
+          margin-bottom: 24px;
         }
       }
     </style>
   </head>
   <body>
-    <!-- LOGIN -->
-    <div id="screen-login" class="screen active">
+    <div id="screen-login" class="screen">
       <div class="login-box">
         <div class="login-image">
           <img src="Avaniysh_1-remove.png" alt="Login Graphic" />
@@ -1657,13 +1777,13 @@
     <!-- ADMIN -->
     <div id="screen-admin" class="screen">
       <nav class="sidebar">
-       <div class="sidebar-logo">
-  <img
-    src="https://drive.google.com/thumbnail?id=1pnpjV04haBk0NAxGEcbCZxiFXdVULFVx&sz=w500"
-    alt="Company Logo"
-    class="sidebar-logo-img"
-  />
-</div>
+        <div class="sidebar-logo">
+          <img
+            src="https://drive.google.com/thumbnail?id=1pnpjV04haBk0NAxGEcbCZxiFXdVULFVx&sz=w500"
+            alt="Company Logo"
+            class="sidebar-logo-img"
+          />
+        </div>
         <div class="nav-section-label"></div>
         <button class="nav-item active" onclick="aNav('home', this)">
           <span class="nav-icon"><i data-lucide="layout-dashboard" class="icon"></i></span>Dashboard
@@ -1711,26 +1831,18 @@
               <i data-lucide="refresh-cw" class="icon-sm"></i> Refresh
             </button>
           </div>
-          <div class="sync-bar">
-            <div class="sync-dot spin" id="sdot"></div>
-            <span id="smsg">Loading sheets…</span>
-          </div>
           <div class="stats-grid">
-            <div class="stat-card blue">
-              <div class="stat-label">Active Links</div>
-              <div class="stat-value blue" id="sv-links">—</div>
-            </div>
-            <div class="stat-card green">
+            <div class="stat-card amber">
               <div class="stat-label">Projects Completed</div>
-              <div class="stat-value green" id="sv-proj">—</div>
+              <div class="stat-value amber" id="sv-proj">—</div>
             </div>
             <div class="stat-card amber">
               <div class="stat-label">Total Clients</div>
               <div class="stat-value amber" id="sv-clients">—</div>
             </div>
-            <div class="stat-card purple">
+            <div class="stat-card amber">
               <div class="stat-label">FMS Cards</div>
-              <div class="stat-value purple" id="sv-cards">—</div>
+              <div class="stat-value amber" id="sv-cards">—</div>
             </div>
           </div>
           <div class="page-header" style="margin-bottom: 16px">
@@ -1757,10 +1869,24 @@
               <i data-lucide="refresh-cw" class="icon-sm"></i> Refresh
             </button>
           </div>
+          <div class="filter-bar">
+            <input
+              type="text"
+              id="client-search"
+              placeholder="Search by client name, project, or ID..."
+              oninput="renderAllCards()"
+            />
+            <select id="client-filter" onchange="renderAllCards()">
+              <option value="all">All Status</option>
+              <option value="active">Active</option>
+              <option value="pending">Pending</option>
+              <option value="completed">Completed</option>
+            </select>
+          </div>
           <div class="client-grid" id="all-cards"></div>
           <div class="empty-state" id="no-clients" style="display: none">
             <div class="ei"><i data-lucide="users" class="icon-xl"></i></div>
-            <p>No clients in sheet yet.</p>
+            <p>No matching clients found.</p>
           </div>
         </div>
 
@@ -1795,20 +1921,15 @@
               border-radius: var(--radius-lg);
               padding: 28px;
               max-width: 480px;
-              box-shadow: var(--shadow-sm);
-            "
+              box-shadow: var(--shadow-sm);"
           >
             <div class="form-group">
-              <label>Active Links</label
-              ><input type="number" id="es-links" min="0" placeholder="0" />
+              <label>Projects Completed</label>
+              <input type="text" id="es-proj" placeholder="0" />
             </div>
             <div class="form-group">
-              <label>Projects Completed</label
-              ><input type="number" id="es-proj" min="0" placeholder="0" />
-            </div>
-            <div class="form-group">
-              <label>Total Clients</label
-              ><input type="number" id="es-clients" min="0" placeholder="0" />
+              <label>Total Clients</label>
+              <input type="text" id="es-clients" placeholder="0" />
             </div>
             <button
               class="btn btn-primary"
@@ -1825,7 +1946,7 @@
             <div>
               <h1>Client Access</h1>
               <p>
-                Set login passwords for each client. Client ID is auto-assigned
+                Set or reset login passwords for each client. Client ID is auto-assigned
                 (CLT-001, CLT-002 …) by row order in the sheet.
               </p>
             </div>
@@ -1875,6 +1996,9 @@
           <div class="detail-title" id="dn"></div>
           <div class="detail-subtitle" id="ds"></div>
         </div>
+        <!-- <button class="btn btn-ghost btn-sm no-print" onclick="window.print()">
+          <i data-lucide="printer" class="icon-sm"></i> Print Report
+        </button> -->
         <span class="card-status" id="dbadge"></span>
       </div>
       <div class="detail-body">
@@ -1974,21 +2098,16 @@
       </div>
     </div>
 
-     <div id="screen-client" class="screen" style="flex-direction: column">
+    <div id="screen-client" class="screen" style="flex-direction: column">
       <div class="portal-header">
         <div class="portal-logo">
-          <div
-            class="logo-icon"
-            style="width: 34px; height: 34px"
-          >
+          <div class="logo-icon" style="width: 34px; height: 34px">
             <i data-lucide="layers" class="icon"></i>
           </div>
           <h1>Client Dashboard</h1>
         </div>
         <div class="portal-user">
-          <div class="avatar" id="p-av">
-            C
-          </div>
+          <div class="avatar" id="p-av">C</div>
           <span id="p-name">Client</span>
           <button class="btn btn-ghost btn-sm" onclick="logout()">
             <i data-lucide="log-out" class="icon-sm"></i> Sign Out
@@ -2015,15 +2134,18 @@
       </div>
     </div>
 
-     <div id="screen-client-card" class="screen" style="flex-direction: column">
+    <div id="screen-client-card" class="screen" style="flex-direction: column">
       <div class="detail-header">
-        <button class="back-btn" onclick="showScreen('screen-client')">
+        <button class="back-btn" onclick="backToClientPortal()">
           <i data-lucide="arrow-left" class="icon-sm"></i> My Portal
         </button>
         <div style="flex: 1; margin-left: 8px">
           <div class="detail-title" id="cc-name"></div>
           <div class="detail-subtitle" id="cc-sub"></div>
         </div>
+        <button class="btn btn-ghost btn-sm no-print" onclick="window.print()">
+          <i data-lucide="printer" class="icon-sm"></i> Print
+        </button>
         <div class="viewer-notice" style="margin-bottom: 0">
           <i data-lucide="eye" class="icon-sm"></i> Viewer Access
         </div>
@@ -2132,11 +2254,11 @@
         <button class="modal-close" onclick="closeModal('modal-pass')">
           <i data-lucide="x" class="icon-sm"></i>
         </button>
-        <h2>Set Client Password</h2>
+        <h2>Set / Reset Client Password</h2>
         <p class="modal-sub" id="pass-sub">Set login password.</p>
         <div class="form-group">
-          <label>Password</label
-          ><input type="text" id="pass-inp" placeholder="Enter password" />
+          <label>Password</label>
+          <input type="text" id="pass-inp" placeholder="Enter password" />
         </div>
         <div class="modal-actions">
           <button class="btn btn-ghost" onclick="closeModal('modal-pass')">
@@ -2182,36 +2304,48 @@
       let LS = {
         pw: {},
         msgs: {},
-        stats: { links: 0, proj: 0, clients: 0 },
+        stats: { proj: 0, clients: 0 },
         session: null,
       };
       function loadLS() {
         try {
           const s = localStorage.getItem("fms2");
           if (s) LS = JSON.parse(s);
+          const sess = sessionStorage.getItem("fms_session");
+          LS.session = sess ? JSON.parse(sess) : null;
         } catch (e) {}
       }
       function saveLS() {
         try {
-          localStorage.setItem("fms2", JSON.stringify(LS));
+          const dataToSave = {
+            pw: LS.pw,
+            msgs: LS.msgs,
+            stats: LS.stats,
+          };
+          localStorage.setItem("fms2", JSON.stringify(dataToSave));
+          if (LS.session) {
+            sessionStorage.setItem("fms_session", JSON.stringify(LS.session));
+          } else {
+            sessionStorage.removeItem("fms_session");
+          }
         } catch (e) {}
       }
 
       function saveSession(patch = {}) {
-  LS.session = Object.assign(
-    {
-      role: loginRole,
-      user: curUser,
-      adminPage: "home",
-      cid: curCid,
-      screen: "screen-login",
-      tab: "fms",
-    },
-    LS.session || {},
-    patch
-  );
-  saveLS();
-}
+        LS.session = Object.assign(
+          {
+            role: loginRole,
+            user: curUser,
+            adminPage: "home",
+            cid: curCid,
+            screen: "screen-login",
+            tab: "fms",
+          },
+          LS.session || {},
+          patch,
+        );
+        saveLS();
+      }
       loadLS();
 
       let projectRows = [];
@@ -2227,7 +2361,7 @@
       let specLoadError = null;
       let lastFmsUrl = "";
 
-       let _cbIdx = 0;
+      let _cbIdx = 0;
       function fetchSheetGviz(sheetId, gid, headers) {
         return new Promise((resolve, reject) => {
           const cbName = "__gvizCb" + _cbIdx++;
@@ -2269,7 +2403,7 @@
                 "Unknown error from Google Sheets.";
               reject(
                 new Error(
-                  `${detail} (sheet ${sheetId}, gid ${gid || "0"}). Check that this specific tab is shared publicly and the gid is correct.`,
+                  `${detail} (sheet ${sheetId}, gid ${gid || "0"}).`,
                 ),
               );
               return;
@@ -2277,7 +2411,7 @@
             if (!data.table) {
               reject(
                 new Error(
-                  `No "table" in response for sheet ${sheetId}, gid ${gid || "0"}. The sheet may not be public, or the gid may not exist.`,
+                  `No "table" in response for sheet ${sheetId}, gid ${gid || "0"}.`,
                 ),
               );
               return;
@@ -2381,11 +2515,9 @@
           parseFmsSheet();
           fmsLoadError = null;
           if (!fmsRaw.length) {
-            fmsLoadError =
-              "FMS sheet loaded but returned 0 rows. Check that data starts where the parser expects.";
+            fmsLoadError = "FMS sheet loaded but returned 0 rows.";
           } else if (!FMS_STEPS_DEF.length) {
-            fmsLoadError =
-              'FMS sheet has data but no "Planned" sub-header was found on row 5.';
+            fmsLoadError = 'No "Planned" sub-header was found on row 5.';
           }
         } catch (e) {
           fmsRaw = [];
@@ -2588,25 +2720,18 @@
               let p1 = parseInt(parts[0], 10);
               let p2 = parseInt(parts[1], 10);
               let year = parseInt(parts[2], 10);
-
-              if (p1 > 12) {
-                return new Date(year, p2 - 1, p1);
-              }
+              if (p1 > 12) return new Date(year, p2 - 1, p1);
               return new Date(year, p1 - 1, p2);
             }
             return new Date(dStr);
           };
 
-          const dateA = parseDateObj(dateAStr);
-          const dateB = parseDateObj(dateBStr);
-
-          return dateB - dateA;
+          return parseDateObj(dateBStr) - parseDateObj(dateAStr);
         });
       }
 
       function getClientSafetyChecks(client) {
         if (!safetyRows.length || !client) return [];
-
         const norm = (s) => (s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
         const projName = norm(client.project);
         const clientName = norm(client.name);
@@ -2629,45 +2754,23 @@
         });
 
         return filtered.sort((a, b) => {
-          const dateAStr = gcol(
-            a,
-            "Date",
-            "Safety Date",
-            "Check Date",
-            "Timestamp",
-          );
-          const dateBStr = gcol(
-            b,
-            "Date",
-            "Safety Date",
-            "Check Date",
-            "Timestamp",
-          );
-
+          const dateAStr = gcol(a, "Date", "Safety Date", "Check Date", "Timestamp");
+          const dateBStr = gcol(b, "Date", "Safety Date", "Check Date", "Timestamp");
           const parseDDMMYYYY = (dStr) => {
             if (!dStr) return new Date(0);
-
             const trimmed = String(dStr).trim();
             const parts = trimmed.split(/[/.-]/);
-
             if (parts.length === 3) {
               let day = parseInt(parts[0], 10);
               let month = parseInt(parts[1], 10);
               let year = parseInt(parts[2], 10);
-
               if (year < 100) year += 2000;
-
               return new Date(year, month - 1, day);
             }
-
             const parsed = new Date(trimmed);
             return isNaN(parsed.getTime()) ? new Date(0) : parsed;
           };
-
-          const dateA = parseDDMMYYYY(dateAStr);
-          const dateB = parseDDMMYYYY(dateBStr);
-
-          return dateB - dateA;
+          return parseDDMMYYYY(dateBStr) - parseDDMMYYYY(dateAStr);
         });
       }
 
@@ -2697,7 +2800,6 @@
         return filtered.sort((a, b) => {
           const dateAStr = gcol(a, "Date", "Change Date", "Timestamp");
           const dateBStr = gcol(b, "Date", "Change Date", "Timestamp");
-
           const parseDDMMYYYY = (dStr) => {
             if (!dStr) return new Date(0);
             const trimmed = String(dStr).trim();
@@ -2712,7 +2814,6 @@
             const parsed = new Date(trimmed);
             return isNaN(parsed.getTime()) ? new Date(0) : parsed;
           };
-
           return parseDDMMYYYY(dateBStr) - parseDDMMYYYY(dateAStr);
         });
       }
@@ -2726,19 +2827,13 @@
           .map((sc) => {
             const date = gcol(sc, "Date", "Change Date") || "N/A";
             const specificChange =
-              gcol(
-                sc,
-                "Specificchanges/additionalwork",
-                "SpecificChange",
-                "Change",
-              ) || "—";
+              gcol(sc, "Specificchanges/additionalwork", "SpecificChange", "Change") || "—";
             const costChange =
               gcol(sc, "Cost Change", "CostChange", "Costchange(ifany)") || "—";
             const requestedBy =
               gcol(sc, "Requested/instructedby", "RequestedBy") || "—";
             const approvalStatus =
-              gcol(sc, "Approval Status", "ApprovalStatus", "Status") ||
-              "Pending";
+              gcol(sc, "Approval Status", "ApprovalStatus", "Status") || "Pending";
 
             const specUpload = gcol(
               sc,
@@ -2799,48 +2894,59 @@
           return '<div class="empty-state"><div class="ei"><i data-lucide="hard-hat" class="icon-xl"></i></div><p>No Daily Safety Checks found for this client.</p></div>';
         }
 
-        return safetyChecks
-          .map((sc) => {
-            const date = gcol(sc, "Date") || "N/A";
-            const agencyName =
-              gcol(sc, "Agency Name", "Agency", "Contractor") || "N/A";
-            const labourCount =
-              gcol(sc, "Total Labous Count", "Total Labour Count") || "0";
-            const photoLink = gcol(
-              sc,
-              "Upload Photo",
-              "Photo",
-              "Image",
-              "Upload",
-              "Photo Upload",
-            );
+        const totalWorkers = safetyChecks.reduce((sum, sc) => {
+          const val = parseInt(gcol(sc, "Total Labous Count", "Total Labour Count")) || 0;
+          return sum + val;
+        }, 0);
 
-            const photos = extractUploadDocs(photoLink);
+        const summaryHtml = `
+          `;
 
-            let photosHtml = "";
-            if (photos.length) {
-              photosHtml = `<div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px">${photos
-                .map((p) =>
-                  p.url
-                    ? `<a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" class="doc-item" style="padding:7px 12px;text-decoration:none;cursor:pointer"><div class="doc-icon" style="background:var(--accent-green-soft);color:var(--accent-green);width:30px;height:30px;"><i data-lucide="camera" class="icon-sm"></i></div><div class="doc-info"><div class="doc-name" style="font-size:12.5px;">${esc(p.name && p.name !== "View Document" ? p.name : "View Photo")}</div></div><span class="doc-viewer-badge" style="color:var(--accent-green)">View Photo <i data-lucide="arrow-up-right" class="icon-sm"></i></span></a>`
-                    : `<span style="font-size:12px;color:var(--text-muted);padding:4px 8px;background:var(--bg-tertiary);border-radius:6px">${esc(p.name)}</span>`,
-                )
-                .join("")}</div>`;
-            }
+        return (
+          summaryHtml +
+          safetyChecks
+            .map((sc) => {
+              const date = gcol(sc, "Date") || "N/A";
+              const agencyName =
+                gcol(sc, "Agency Name", "Agency", "Contractor") || "N/A";
+              const labourCount =
+                gcol(sc, "Total Labous Count", "Total Labour Count") || "0";
+              const photoLink = gcol(
+                sc,
+                "Upload Photo",
+                "Photo",
+                "Image",
+                "Upload",
+                "Photo Upload",
+              );
 
-            return `<div class="challan-card" style="border-left: 4px solid var(--accent-orange);">
-              <div class="challan-header">
-                <span class="challan-title" style="color:var(--accent-orange)"><i data-lucide="hard-hat" class="icon"></i> Safety Check — ${esc(agencyName)}</span>
-                <span class="challan-date"><i data-lucide="calendar" class="icon-sm"></i> ${esc(date)}</span>
-              </div>
-              <div style="font-size:13px; margin-top:8px;">
-                <div style="margin-bottom:4px;"><span style="color:var(--text-muted)">Agency Name:</span> <strong>${esc(agencyName)}</strong></div>
-                <div style="margin-bottom:4px;"><span style="color:var(--text-muted)">Total Labour Count:</span> <strong>${esc(labourCount)} Workers</strong></div>
-              </div>
-              ${photosHtml}
-            </div>`;
-          })
-          .join("");
+              const photos = extractUploadDocs(photoLink);
+
+              let photosHtml = "";
+              if (photos.length) {
+                photosHtml = `<div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px">${photos
+                  .map((p) =>
+                    p.url
+                      ? `<a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" class="doc-item" style="padding:7px 12px;text-decoration:none;cursor:pointer"><div class="doc-info"><div class="doc-name" style="font-size:12.5px;">${esc(p.name && p.name !== "View Document" ? p.name : "")}</div></div><span class="doc-viewer-badge" style="color:var(--accent-green)">View Photo <i data-lucide="arrow-up-right" class="icon-sm"></i></span></a>`
+                      : `<span style="font-size:12px;color:var(--text-muted);padding:4px 8px;background:var(--bg-tertiary);border-radius:6px">${esc(p.name)}</span>`,
+                  )
+                  .join("")}</div>`;
+              }
+
+              return `<div class="challan-card" style="border-left: 4px solid var(--accent-orange);">
+                <div class="challan-header">
+                  <span class="challan-title" style="color:var(--accent-orange)"><i data-lucide="hard-hat" class="icon"></i> Safety Check — ${esc(agencyName)}</span>
+                  <span class="challan-date"><i data-lucide="calendar" class="icon-sm"></i> ${esc(date)}</span>
+                </div>
+                <div style="font-size:13px; margin-top:8px;">
+                  <div style="margin-bottom:4px;"><span style="color:var(--text-muted)">Agency Name:</span> <strong>${esc(agencyName)}</strong></div>
+                  <div style="margin-bottom:4px;"><span style="color:var(--text-muted)">Total Labour Count:</span> <strong>${esc(labourCount)} Workers</strong></div>
+                </div>
+                ${photosHtml}
+              </div>`;
+            })
+            .join("")
+        );
       }
 
       function challanListHtml(challans, opts) {
@@ -2878,10 +2984,6 @@
               "AISPL (Delivery Challan)",
               "AISPL Delivery Challan",
               "AISPL",
-              "Upload",
-              "Document",
-              "Link",
-              "Challan Copy",
             );
 
             const docs = extractUploadDocs(aisplChallanRaw);
@@ -2891,7 +2993,7 @@
               aisplHtml = `<div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px">${docs
                 .map((d) =>
                   d.url
-                    ? `<a href="${esc(d.url)}" target="_blank" rel="noopener noreferrer" class="doc-item" style="padding:7px 12px;text-decoration:none;cursor:pointer"><div class="doc-icon" style="background:rgba(37,99,235,.08);color:var(--accent-blue);width:30px;height:30px;"><i data-lucide="file-text" class="icon-sm"></i></div><div class="doc-info"><div class="doc-name" style="font-size:12.5px;">AISPL (Delivery Challan)${d.name && d.name !== "View Document" ? `: ${esc(d.name)}` : ""}</div></div><span class="doc-viewer-badge" style="color:var(--accent-blue)">View Document <i data-lucide="arrow-up-right" class="icon-sm"></i></span></a>`
+                    ? `<a href="${esc(d.url)}" target="_blank" rel="noopener noreferrer" class="doc-item" style="padding:7px 12px;text-decoration:none;cursor:pointer"><div class="doc-info"><div class="doc-name" style="font-size:12.5px;">${d.name && d.name !== "View Document" ? `: ${esc(d.name)}` : ""}</div></div><span class="doc-viewer-badge" style="color:var(--accent-blue)">View Document <i data-lucide="arrow-up-right" class="icon-sm"></i></span></a>`
                     : `<span style="font-size:12.5px;color:var(--text-primary);padding:6px 10px;background:var(--bg-tertiary);border-radius:6px"><span style="color:var(--text-muted)">AISPL (Delivery Challan):</span> <strong>${esc(d.name)}</strong></span>`,
                 )
                 .join("")}</div>`;
@@ -3022,91 +3124,27 @@
 
         return {
           id: cid,
-          name: gcol(
-            row,
-            "Client Contact Person",
-            "Client Name",
-            "Name",
-            "client",
-          ),
-          project: gcol(
-            row,
-            "ProjectName",
-            "Project Name",
-            "project",
-            "Project",
-          ),
-          email: gcol(
-            row,
-            "Email",
-            "Mail Id (Client)",
-            "Email ID",
-            "E-mail",
-            "email",
-          ),
-          phone: gcol(
-            row,
-            "Contact No. (Client)",
-            "Phone Number",
-            "Phone",
-            "Mobile",
-            "Contact",
-          ),
-          startDate: gcol(
-            row,
-            "StartDate",
-            "Start Date",
-            "start date",
-            "start",
-          ),
-          expectedDate: gcol(
-            row,
-            "ExpectedDate",
-            "Expected End Date",
-            "Expected Completion Date",
-            "expecteddate",
-          ),
+          name: gcol(row, "Client Contact Person", "Client Name", "Name", "client"),
+          project: gcol(row, "ProjectName", "Project Name", "project", "Project"),
+          email: gcol(row, "Email", "Mail Id (Client)", "Email ID", "E-mail", "email"),
+          phone: gcol(row, "Contact No. (Client)", "Phone Number", "Phone", "Mobile", "Contact"),
+          startDate: gcol(row, "StartDate", "Start Date", "start date", "start"),
+          expectedDate: gcol(row, "ExpectedDate", "Expected End Date", "Expected Completion Date", "expecteddate"),
           poDate: gcol(row, "PODate", "PO Date", "podate"),
-          poNumber: gcol(
-            row,
-            "PONumber",
-            "PO Number",
-            "PO no.",
-            "PO no",
-            "ponumber",
-          ),
-          poAmount: gcol(
-            row,
-            "POAmount",
-            "Total PO Amount",
-            "PO Amount",
-            "Amount",
-            "poamount",
-          ),
-          poAttachment: gcol(
-            row,
-            "PO Attachment",
-            "POAttachment",
-            "PO Upload",
-            "PO Copy",
-            "PO File",
-            "PO Document",
-            "Attachment",
-          ),
+          poNumber: gcol(row, "PONumber", "PO Number", "PO no.", "PO no", "ponumber"),
+          poAmount: gcol(row, "POAmount", "Total PO Amount", "PO Amount", "Amount", "poamount"),
+          poAttachment: gcol(row, "PO Attachment", "POAttachment", "PO Upload", "PO Copy", "PO File", "PO Document", "Attachment"),
           logo: gcol(row, "LOGO"),
           docs: gcol(row, "Documents", "Docs", "MOM Upload"),
           dashboardUrl: dashboardLinks[cid] || "",
         };
       }
 
-       function getClients() {
+      function getClients() {
         const all = projectRows.map((r, i) => buildClient(r, i));
         const seenProjects = new Set();
         return all.filter((c) => {
-          const normProj = (c.project || "")
-            .trim()
-            .toLowerCase()
-            .replace(/\s+/g, " ");
+          const normProj = (c.project || "").trim().toLowerCase().replace(/\s+/g, " ");
           if (!normProj) return true;
           if (seenProjects.has(normProj)) return false;
           seenProjects.add(normProj);
@@ -3138,10 +3176,10 @@
         const col = ccolor(client.id);
         if (logoUrl) {
           return `<div class="client-avatar" style="background:#fff;width:${size}px;height:${size}px;padding:3px;">
-      <img src="${esc(logoUrl)}" alt="${esc(client.name)} logo"
-           onerror="this.parentElement.innerHTML='<span style=font-size:${fontSize}px;font-weight:700>${esc(initials(client.name))}</span>';this.parentElement.style.background='${col}15';this.parentElement.style.color='${col}';"
-           style="width:100%;height:100%;object-fit:contain;border-radius:7px;">
-    </div>`;
+            <img src="${esc(logoUrl)}" alt="${esc(client.name)} logo"
+                 onerror="this.parentElement.innerHTML='<span style=font-size:${fontSize}px;font-weight:700>${esc(initials(client.name))}</span>';this.parentElement.style.background='${col}15';this.parentElement.style.color='${col}';"
+                 style="width:100%;height:100%;object-fit:contain;border-radius:7px;">
+          </div>`;
         }
         return `<div class="client-avatar" style="background:${col}15;color:${col};width:${size}px;height:${size}px;font-size:${fontSize}px">${initials(client.name)}</div>`;
       }
@@ -3151,8 +3189,8 @@
         const col = ccolor(client.id);
         if (logoUrl) {
           return `<img src="${esc(logoUrl)}" alt="${esc(client.logo)} logo"
-      onerror="this.outerHTML='<div class=\\'logo-fallback\\' style=\\'background:${col}15;color:${col}\\'>${esc(initials(client.name))}</div>';"
-      style="height:52px;max-width:160px;object-fit:contain;border-radius:6px;">`;
+            onerror="this.outerHTML='<div class=\\'logo-fallback\\' style=\\'background:${col}15;color:${col}\\'>${esc(initials(client.name))}</div>';"
+            style="height:52px;max-width:160px;object-fit:contain;border-radius:6px;">`;
         }
         return `<div class="logo-fallback" style="background:${col}15;color:${col}">${initials(client.name)}</div>`;
       }
@@ -3160,7 +3198,6 @@
       function getFmsSteps(client) {
         const normalize = (s) =>
           (s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
-
         const projName = normalize(client.project || client.name);
         if (!projName || !FMS_DATA_ROWS.length) return [];
 
@@ -3172,10 +3209,7 @@
           );
         });
 
-        if (!matched.length) {
-          return [];
-        }
-
+        if (!matched.length) return [];
         return getFmsStepsForRow(matched[0]);
       }
 
@@ -3248,25 +3282,25 @@
                     .map((d, dIdx) =>
                       d.url
                         ? `<a href="${esc(d.url)}" target="_blank" rel="noopener noreferrer" class="doc-item" style="padding:8px 12px;text-decoration:none;display:flex;align-items:center;gap:10px">
-                <div class="doc-icon" style="background:rgba(37,99,235,.08);color:var(--accent-blue);width:30px;height:30px;flex-shrink:0"><i data-lucide="file-text" class="icon-sm"></i></div>
-                <div class="doc-info" style="flex:1;overflow:hidden">
-                  <div class="doc-name" style="font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(d.name)} ${s.docs.length > 1 ? `#${dIdx + 1}` : ""}</div>
-                </div>
-                <span class="doc-viewer-badge" style="color:var(--accent-blue);flex-shrink:0">Open Link <i data-lucide="arrow-up-right" class="icon-sm"></i></span>
-              </a>`
+                            <div class="doc-icon" style="background:rgba(37,99,235,.08);color:var(--accent-blue);width:30px;height:30px;flex-shrink:0"><i data-lucide="file-text" class="icon-sm"></i></div>
+                            <div class="doc-info" style="flex:1;overflow:hidden">
+                              <div class="doc-name" style="font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(d.name)} ${s.docs.length > 1 ? `#${dIdx + 1}` : ""}</div>
+                            </div>
+                            <span class="doc-viewer-badge" style="color:var(--accent-blue);flex-shrink:0">Open Link <i data-lucide="arrow-up-right" class="icon-sm"></i></span>
+                          </a>`
                         : `<span style="font-size:12px;color:var(--text-muted);padding:5px 10px;background:var(--bg-tertiary);border-radius:6px;display:inline-flex;align-items:center;gap:6px"><i data-lucide="file-text" class="icon-sm"></i> ${esc(d.name)}</span>`,
                     )
                     .join("")}</div>`
                 : "";
             return `<div class="fms-timeline-item">
-      <div class="fms-dot ${dc}">${icon}</div>
-      <div class="fms-content ${cc}">
-        <div class="fms-step-num-lbl">Step ${i + 1}</div>
-        <div class="fms-step-header"><span class="fms-step-name">${esc(s.name)}</span>${badge}</div>
-        ${dates ? `<div style="margin-top:8px;font-size:12px;display:flex;flex-wrap:wrap;gap:16px">${dates}</div>` : ""}
-        ${noteHtml}${docHtml}
-      </div>
-    </div>`;
+              <div class="fms-dot ${dc}">${icon}</div>
+              <div class="fms-content ${cc}">
+                <div class="fms-step-num-lbl">Step ${i + 1}</div>
+                <div class="fms-step-header"><span class="fms-step-name">${esc(s.name)}</span>${badge}</div>
+                ${dates ? `<div style="margin-top:8px;font-size:12px;display:flex;flex-wrap:wrap;gap:16px">${dates}</div>` : ""}
+                ${noteHtml}${docHtml}
+              </div>
+            </div>`;
           })
           .join("");
       }
@@ -3287,16 +3321,11 @@
 
       function allDocsHtml(client, steps, opts) {
         const adminMode = !!(opts && opts.adminMode);
-
-        const projectDocs = extractProjectDocs(client && client.docs).map(
-          (d) => ({
-            ...d,
-            category: "Project Details Documents",
-          }),
-        );
-
+        const projectDocs = extractProjectDocs(client && client.docs).map((d) => ({
+          ...d,
+          category: "Project Details Documents",
+        }));
         const specificFmsDocs = extractOtherFmsDocs(client);
-
         const stepDocs = [];
         (steps || []).forEach((s) =>
           (s.docs || []).forEach((d) => {
@@ -3305,13 +3334,11 @@
         );
 
         const groupedDocs = {};
-
         projectDocs.forEach((doc) => {
           const cat = doc.category || "General Documents";
           if (!groupedDocs[cat]) groupedDocs[cat] = [];
           groupedDocs[cat].push(doc);
         });
-
         specificFmsDocs.forEach((doc) => {
           let cat = doc.category
             ? doc.category.replace(/\b\w/g, (l) => l.toUpperCase())
@@ -3325,7 +3352,6 @@
         }
 
         let html = "";
-
         for (const [categoryName, docList] of Object.entries(groupedDocs)) {
           if (docList.length > 0) {
             html += `<div class="doc-section-label" style="color:var(--accent-orange);"><i data-lucide="folder" class="icon-sm"></i> ${esc(categoryName)}</div>`;
@@ -3343,7 +3369,7 @@
         return html;
       }
 
-       function normProject(s) {
+      function normProject(s) {
         return (s || "").trim().toLowerCase().replace(/\s+/g, " ");
       }
 
@@ -3358,9 +3384,7 @@
             poDate: x.poDate,
             poAttachment: x.poAttachment,
           }))
-          .filter(
-            (po) => po.poNumber || po.poAmount || po.poDate || po.poAttachment,
-          );
+          .filter((po) => po.poNumber || po.poAmount || po.poDate || po.poAttachment);
       }
 
       function poAttachmentHtml(raw) {
@@ -3371,7 +3395,7 @@
             const label =
               d.name !== "View Document"
                 ? d.name
-                : `View PO Attachment${docs.length > 1 ? ` #${idx + 1}` : ""}`;
+                : `View Attachment${docs.length > 1 ? ` #${idx + 1}` : ""}`;
             return d.url
               ? `<a href="${esc(d.url)}" target="_blank" rel="noopener noreferrer" class="po-link"><i data-lucide="paperclip" class="icon-sm"></i> ${esc(label)} <i data-lucide="arrow-up-right" class="icon-sm"></i></a>`
               : `<span>${esc(d.name)}</span>`;
@@ -3381,61 +3405,51 @@
 
       function infoGridHtml(c) {
         const pos = getProjectPOs(c);
-
         const clientItem = `<div class="info-item">
-    <div class="info-label">Client Name</div>
-    <div class="info-value">${esc(c.name || "—")}</div>
-  </div>`;
+          <div class="info-label">Client Name</div>
+          <div class="info-value">${esc(c.name || "—")}</div>
+        </div>`;
 
         const rowsHtml = pos.length
           ? pos
               .map(
                 (po, i) => `<tr>
-        <td>${i + 1}</td>
-        <td>${esc(po.poNumber || "—")}</td>
-        <td>${esc(po.poAmount || "—")}</td>
-        <td>${esc(po.poDate || "—")}</td>
-        <td>${poAttachmentHtml(po.poAttachment)}</td>
-      </tr>`,
+                  <td>${i + 1}</td>
+                  <td>${esc(po.poNumber || "—")}</td>
+                  <td>${esc(po.poAmount || "—")}</td>
+                  <td>${esc(po.poDate || "—")}</td>
+                  <td>${poAttachmentHtml(po.poAttachment)}</td>
+                </tr>`,
               )
               .join("")
           : `<tr><td colspan="5" class="po-empty">No PO entries found for this project.</td></tr>`;
 
         const poBlock = `<div class="po-block">
-    <div class="info-label">PO Details (${pos.length})</div>
-    <div class="po-table-wrap">
-      <table class="po-table">
-        <thead>
-          <tr>
-            <th>#</th>
-            <th>PO No.</th>
-            <th>PO Amount</th>
-            <th>PO Date</th>
-            <th>PO Attachment</th>
-          </tr>
-        </thead>
-        <tbody>${rowsHtml}</tbody>
-      </table>
-    </div>
-  </div>`;
+          <div class="info-label">PO Details (${pos.length})</div>
+          <div class="po-table-wrap">
+            <table class="po-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>PO No.</th>
+                  <th>PO Amount</th>
+                  <th>PO Date</th>
+                  <th>PO Attachment</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>
+        </div>`;
 
         return clientItem + poBlock;
       }
 
       function cardStatusHtml(status) {
         const m = {
-          active: [
-            "status-active",
-            '<i data-lucide="activity" class="icon-sm"></i> Active',
-          ],
-          pending: [
-            "status-pending",
-            '<i data-lucide="clock" class="icon-sm"></i> Pending',
-          ],
-          completed: [
-            "status-completed",
-            '<i data-lucide="check-circle-2" class="icon-sm"></i> Done',
-          ],
+          active: ["status-active", '<i data-lucide="activity" class="icon-sm"></i> Active'],
+          pending: ["status-pending", '<i data-lucide="clock" class="icon-sm"></i> Pending'],
+          completed: ["status-completed", '<i data-lucide="check-circle-2" class="icon-sm"></i> Done'],
         };
         return m[status] || m.pending;
       }
@@ -3445,89 +3459,102 @@
           status = overallStatus(steps);
         const [sc, sl] = cardStatusHtml(status);
         const done = steps.filter((s) => s.status === "done").length;
+        const pct = steps.length ? Math.round((done / steps.length) * 100) : 0;
         const dots = steps
           .map((s) => `<div class="fms-step-dot ${s.status}"></div>`)
           .join("");
         return `<div class="client-card" onclick="${onclick}">
-    <div class="client-card-header">
-      ${avatarHtml(c, 44, 15)}
-      <div class="client-card-info">
-        <h3>${esc(c.name || "—")}</h3>
-        <p>${esc(c.project || c.email || "—")}</p>
-        <span class="client-id">${c.id}</span>
-      </div>
-      <span class="card-status ${sc}">${sl}</span>
-    </div>
-    <div class="fms-mini">${dots || '<span style="font-size:11.5px;color:var(--text-muted)">No steps configured</span>'}</div>
-    <div class="card-footer"><span>${done}/${steps.length} steps done</span><span class="lock-badge"><i data-lucide="lock" class="icon-sm" style="width:11px;height:11px"></i> ${c.id}</span></div>
-  </div>`;
+          <div class="client-card-header">
+            ${avatarHtml(c, 44, 15)}
+            <div class="client-card-info">
+              <h3>${esc(c.name || "—")}</h3>
+              <p>${esc(c.project || c.email || "—")}</p>
+              <span class="client-id">${c.id}</span>
+            </div>
+            <span class="card-status ${sc}">${sl}</span>
+          </div>
+          <div class="fms-mini">${dots || '<span style="font-size:11.5px;color:var(--text-muted)">No steps configured</span>'}</div>
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+          <div class="card-footer">
+            <span>${done}/${steps.length} steps (${pct}%)</span>
+            <span class="lock-badge"><i data-lucide="lock" class="icon-sm" style="width:11px;height:11px"></i> ${c.id}</span>
+          </div>
+        </div>`;
       }
 
-       function updateStats() {
-        document.getElementById("sv-links").textContent = LS.stats.links;
+      function updateStats() {
         document.getElementById("sv-proj").textContent = LS.stats.proj;
         document.getElementById("sv-clients").textContent = LS.stats.clients;
         document.getElementById("sv-cards").textContent = getClients().length;
       }
       function saveStats() {
-        LS.stats.links =
-          parseInt(document.getElementById("es-links").value) || 0;
-        LS.stats.proj = parseInt(document.getElementById("es-proj").value) || 0;
-        LS.stats.clients =
-          parseInt(document.getElementById("es-clients").value) || 0;
+        LS.stats.proj = document.getElementById("es-proj").value.trim() || "0";
+        LS.stats.clients = document.getElementById("es-clients").value.trim() || "0";
         saveLS();
         updateStats();
         toast("Stats saved");
       }
 
-       function setRole(r, el) {
+      function setRole(r, el) {
         loginRole = r;
         document
           .querySelectorAll(".role-tab")
           .forEach((t) => t.classList.remove("active"));
         el.classList.add("active");
       }
+
       function doLogin() {
-  const u = document.getElementById("lu").value.trim(),
-    p = document.getElementById("lp").value.trim();
-  if (loginRole === "admin") {
-    if (u === "Admin" && p === "Aispl@2026") {
-      curUser = "admin";
-      saveSession({ role: "admin", user: "admin", screen: "screen-admin", adminPage: "home", cid: null });
-      showAdmin();
-    } else toast("Invalid credentials", "error");
-  } else {
-    const uid = u.toUpperCase();
-    if (!LS.pw[uid]) {
-      toast("No password set for this client ID", "error");
-      return;
-    }
-    if (LS.pw[uid] !== p) {
-      toast("Incorrect password", "error");
-      return;
-    }
-    const idx = parseInt(uid.replace("CLT-", "")) - 1;
-    if (idx < 0 || idx >= projectRows.length) {
-      toast("Client not found in sheet. Ask admin to refresh.", "error");
-      return;
-    }
-    curUser = uid;
-    saveSession({ role: "client", user: uid, screen: "screen-client", cid: uid });
-    showClientPortal(buildClient(projectRows[idx], idx));
-  }
-}
+        const u = document.getElementById("lu").value.trim(),
+          p = document.getElementById("lp").value.trim();
+        if (loginRole === "admin") {
+          if (u === "Admin" && p === "Aispl@2026") {
+            curUser = "admin";
+            saveSession({
+              role: "admin",
+              user: "admin",
+              screen: "screen-admin",
+              adminPage: "home",
+              cid: null,
+            });
+            showAdmin();
+          } else toast("Invalid credentials", "error");
+        } else {
+          const uid = u.toUpperCase();
+          if (!LS.pw[uid]) {
+            toast("No password set for this client ID", "error");
+            return;
+          }
+          if (LS.pw[uid] !== p) {
+            toast("Incorrect password", "error");
+            return;
+          }
+          const idx = parseInt(uid.replace("CLT-", "")) - 1;
+          if (idx < 0 || idx >= projectRows.length) {
+            toast("Client not found in sheet. Ask admin to refresh.", "error");
+            return;
+          }
+          curUser = uid;
+          saveSession({
+            role: "client",
+            user: uid,
+            screen: "screen-client",
+            cid: uid,
+          });
+          showClientPortal(buildClient(projectRows[idx], idx));
+        }
+      }
 
-function logout() {
-  curUser = null;
-  curCid = null;
-  LS.session = null;
-  saveLS();
-  document.getElementById("lu").value = "";
-  document.getElementById("lp").value = "";
-  showScreen("screen-login");
-}
+      function logout() {
+        curUser = null;
+        curCid = null;
+        LS.session = null;
+        saveLS();
+        document.getElementById("lu").value = "";
+        document.getElementById("lp").value = "";
+        showScreen("screen-login");
+      }
 
-       function showScreen(id) {
+      function showScreen(id) {
         document
           .querySelectorAll(".screen")
           .forEach((s) => s.classList.remove("active"));
@@ -3535,13 +3562,12 @@ function logout() {
         refreshIcons();
       }
 
-       async function showAdmin() {
+      async function showAdmin() {
         showScreen("screen-admin");
         await reload();
       }
 
       async function reload() {
-        setSyncState("spin", "Loading data from Google Sheets…");
         try {
           await loadSheets();
           updateStats();
@@ -3549,12 +3575,7 @@ function logout() {
           renderAllCards();
           renderAccess();
           updateMsgBadge();
-          if (
-            fmsLoadError ||
-            challanLoadError ||
-            safetyLoadError ||
-            specLoadError
-          ) {
+          if (fmsLoadError || challanLoadError || safetyLoadError || specLoadError) {
             const errs = [
               fmsLoadError && `FMS: ${fmsLoadError}`,
               challanLoadError && `Challan: ${challanLoadError}`,
@@ -3563,27 +3584,12 @@ function logout() {
             ]
               .filter(Boolean)
               .join(" | ");
-            setSyncState("err", `Synced partially. Errors: ${errs}`);
             toast("Sheet issue: " + errs, "error");
-          } else {
-            setSyncState(
-              "",
-              `Last synced: ${new Date().toLocaleTimeString("en-IN")} · ${FMS_STEPS_DEF.length} FMS steps, ${challanRows.length} Challan rows, ${safetyRows.length} Safety rows, ${specRows.length} Spec rows`,
-            );
           }
         } catch (e) {
-          setSyncState("err", "Error loading sheet: " + e.message);
           toast("Sheet error: " + e.message, "error");
         }
         refreshIcons();
-      }
-
-      function setSyncState(cls, msg) {
-        const d = document.getElementById("sdot"),
-          m = document.getElementById("smsg");
-        if (!d) return;
-        d.className = "sync-dot " + (cls || "");
-        m.textContent = msg;
       }
 
       function aNav(page, el) {
@@ -3612,9 +3618,11 @@ function logout() {
         if (page === "access") renderAccess();
         if (page === "debug") renderDebug();
         if (page === "stats") {
-          document.getElementById("es-links").value = LS.stats.links;
           document.getElementById("es-proj").value = LS.stats.proj;
           document.getElementById("es-clients").value = LS.stats.clients;
+        }
+        if (curUser === "admin") {
+          saveSession({ screen: "screen-admin", adminPage: page, cid: null });
         }
         refreshIcons();
       }
@@ -3627,35 +3635,11 @@ function logout() {
         const kv = (label, val) =>
           `<div style="display:flex;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);font-size:12px"><span style="color:var(--text-muted);min-width:160px;flex-shrink:0">${label}</span><span style="color:var(--text-primary);word-break:break-all;font-family:'JetBrains Mono',monospace">${esc(String(val || "—"))}</span></div>`;
 
-        const specSection = !specRows.length
-          ? '<p style="color:var(--accent-red);font-size:13px">Specification Changes sheet not loaded or empty.</p>'
-          : [
-              kv("Total Spec Rows", specRows.length),
-              kv("Columns", Object.keys(specRows[0] || {}).join(" | ")),
-            ].join("");
-
-        const challanSection = !challanRows.length
-          ? '<p style="color:var(--accent-red);font-size:13px">Delivery Challan sheet not loaded or empty.</p>'
-          : [
-              kv("Total Challan Rows", challanRows.length),
-              kv("Columns", Object.keys(challanRows[0] || {}).join(" | ")),
-            ].join("");
-
-        const safetySection = !safetyRows.length
-          ? '<p style="color:var(--accent-red);font-size:13px">Daily Safety Check sheet not loaded or empty.</p>'
-          : [
-              kv("Total Safety Rows", safetyRows.length),
-              kv("Columns", Object.keys(safetyRows[0] || {}).join(" | ")),
-            ].join("");
-
         el.innerHTML = [
-          card("Specification Changes Sheet", specSection),
-          card("Daily Safety Check Sheet", safetySection),
-          card("Delivery Challans Sheet", challanSection),
-          card(
-            "Project Details Sheet",
-            Object.keys(projectRows[0] || {}).join(" | "),
-          ),
+          card("Specification Changes Sheet", specRows.length ? kv("Total Spec Rows", specRows.length) + kv("Columns", Object.keys(specRows[0] || {}).join(" | ")) : '<p style="color:var(--accent-red);font-size:13px">Empty.</p>'),
+          card("Daily Safety Check Sheet", safetyRows.length ? kv("Total Safety Rows", safetyRows.length) + kv("Columns", Object.keys(safetyRows[0] || {}).join(" | ")) : '<p style="color:var(--accent-red);font-size:13px">Empty.</p>'),
+          card("Delivery Challans Sheet", challanRows.length ? kv("Total Challan Rows", challanRows.length) + kv("Columns", Object.keys(challanRows[0] || {}).join(" | ")) : '<p style="color:var(--accent-red);font-size:13px">Empty.</p>'),
+          card("Project Details Sheet", Object.keys(projectRows[0] || {}).join(" | ")),
         ].join("");
       }
 
@@ -3667,32 +3651,46 @@ function logout() {
           : '<div class="empty-state" style="grid-column:1/-1"><div class="ei"><i data-lucide="clipboard-list" class="icon-xl"></i></div><p>No data in Project Details sheet yet.</p></div>';
         refreshIcons();
       }
+
       function renderAllCards() {
         const el = document.getElementById("all-cards"),
-          nm = document.getElementById("no-clients"),
-          c = getClients();
-        if (!c.length) {
+          nm = document.getElementById("no-clients");
+        const q = (document.getElementById("client-search")?.value || "").toLowerCase().trim();
+        const f = document.getElementById("client-filter")?.value || "all";
+
+        let list = getClients();
+        if (q) {
+          list = list.filter(
+            (c) =>
+              (c.name || "").toLowerCase().includes(q) ||
+              (c.project || "").toLowerCase().includes(q) ||
+              c.id.toLowerCase().includes(q),
+          );
+        }
+        if (f !== "all") {
+          list = list.filter((c) => overallStatus(getFmsSteps(c)) === f);
+        }
+
+        if (!list.length) {
           el.innerHTML = "";
           nm.style.display = "block";
           return;
         }
         nm.style.display = "none";
-        el.innerHTML = c
+        el.innerHTML = list
           .map((x) => clientCardHtml(x, `openDetail('${x.id}')`))
           .join("");
         refreshIcons();
       }
 
-       function openDetail(id) {
+      function openDetail(id) {
         const idx = parseInt(id.replace("CLT-", "")) - 1;
         if (idx < 0 || idx >= projectRows.length) return;
         const c = buildClient(projectRows[idx], idx);
         curCid = id;
         document.getElementById("dn").textContent = c.name || "—";
-        document.getElementById("ds").textContent =
-          `${id} · ${c.project || ""}`;
-        document.getElementById("d-msgname").textContent =
-          "— " + (c.name || id);
+        document.getElementById("ds").textContent = `${id} · ${c.project || ""}`;
+        document.getElementById("d-msgname").textContent = "— " + (c.name || id);
 
         const steps = getFmsSteps(c),
           status = overallStatus(steps);
@@ -3702,24 +3700,10 @@ function logout() {
         db.innerHTML = sl;
 
         document.getElementById("d-fms").innerHTML = fmsTimelineHtml(steps);
-        document.getElementById("d-docs").innerHTML = allDocsHtml(c, steps, {
-          adminMode: true,
-        });
-
-        const challans = getClientChallans(c);
-        document.getElementById("d-challan").innerHTML = challanListHtml(
-          challans,
-          {
-            adminMode: true,
-          },
-        );
-
-        const safetyChecks = getClientSafetyChecks(c);
-        document.getElementById("d-safety").innerHTML =
-          safetyListHtml(safetyChecks);
-
-        const specChanges = getClientSpecChanges(c);
-        document.getElementById("d-spec").innerHTML = specListHtml(specChanges);
+        document.getElementById("d-docs").innerHTML = allDocsHtml(c, steps, { adminMode: true });
+        document.getElementById("d-challan").innerHTML = challanListHtml(getClientChallans(c), { adminMode: true });
+        document.getElementById("d-safety").innerHTML = safetyListHtml(getClientSafetyChecks(c));
+        document.getElementById("d-spec").innerHTML = specListHtml(getClientSpecChanges(c));
 
         const dashContainer = document.getElementById("tab-dashboard");
         if (dashContainer) {
@@ -3727,7 +3711,6 @@ function logout() {
             dashContainer.innerHTML = `
               <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 36px; text-align: center; box-shadow: var(--shadow-xs);">
                 <h3 style="font-size: 16px; margin-bottom: 6px;">${esc(c.project)} Progress Dashboard</h3>
-               
                 <a href="${esc(c.dashboardUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="display: inline-flex; width: auto; text-decoration: none;">
                   <i data-lucide="external-link" class="icon-sm"></i> Open Dashboard
                 </a>
@@ -3745,25 +3728,30 @@ function logout() {
         renderMsgsEl("d-msgs", id);
         resetTabs("screen-client-detail");
         showScreen("screen-client-detail");
+        saveSession({ screen: "screen-client-detail", cid: id, tab: "fms" });
       }
 
-    function closeDetail() {
-  saveSession({ screen: "screen-admin", adminPage: "clients", cid: null });
-  showScreen("screen-admin");
-  aNav("clients", null);
-  renderAllCards();
-}
+      function closeDetail() {
+        saveSession({ screen: "screen-admin", adminPage: "clients", cid: null });
+        showScreen("screen-admin");
+        aNav("clients", null);
+        renderAllCards();
+      }
 
-       function showClientPortal(client) {
+      function backToClientPortal() {
+        saveSession({ screen: "screen-client", cid: curUser, tab: "fms" });
         showScreen("screen-client");
+      }
 
+      function showClientPortal(client) {
+        showScreen("screen-client");
         const av = document.getElementById("p-av");
         const logoUrl = resolveLogoUrl(client.logo);
         const col = ccolor(client.id);
         if (logoUrl) {
           av.innerHTML = `<img src="${esc(logoUrl)}" alt="logo"
-      onerror="this.parentElement.innerHTML='${esc(initials(client.name))}';this.parentElement.style.background='${col}';"
-      style="width:100%;height:100%;object-fit:contain;">`;
+            onerror="this.parentElement.innerHTML='${esc(initials(client.name))}';this.parentElement.style.background='${col}';"
+            style="width:100%;height:100%;object-fit:contain;">`;
           av.style.background = "#fff";
           av.style.padding = "2px";
         } else {
@@ -3773,14 +3761,12 @@ function logout() {
         }
 
         document.getElementById("p-name").textContent = client.name;
-        document.getElementById("p-welcome").textContent =
-          "Welcome, " + client.name + "!";
+        document.getElementById("p-welcome").textContent = "Welcome, " + client.name + "!";
 
         const banner = document.getElementById("p-logo-banner");
         const imgWrap = document.getElementById("p-logo-img-wrap");
         document.getElementById("p-banner-name").textContent = client.name;
-        document.getElementById("p-banner-project").textContent =
-          client.project || "Your Project";
+        document.getElementById("p-banner-project").textContent = client.project || "Your Project";
         imgWrap.innerHTML = bannerLogoHtml(client);
         banner.style.display = "flex";
 
@@ -3791,42 +3777,36 @@ function logout() {
         const grid = document.getElementById("p-cards"),
           clients = getClients();
         if (!clients.length) {
-          grid.innerHTML =
-            '<div class="empty-state"><div class="ei"><i data-lucide="loader-2" class="icon-xl"></i></div><p>Loading…</p></div>';
+          grid.innerHTML = '<div class="empty-state"><div class="ei"><i data-lucide="loader-2" class="icon-xl"></i></div><p>Loading…</p></div>';
           refreshIcons();
           return;
         }
-        const myProjNorm = (myClient.project || "")
-          .trim()
-          .toLowerCase()
-          .replace(/\s+/g, " ");
+        const myProjNorm = (myClient.project || "").trim().toLowerCase().replace(/\s+/g, " ");
         grid.innerHTML = clients
           .map((c) => {
-            const cProjNorm = (c.project || "")
-              .trim()
-              .toLowerCase()
-              .replace(/\s+/g, " ");
-            const mine =
-              c.id === myClient.id || (myProjNorm && cProjNorm === myProjNorm);
+            const cProjNorm = (c.project || "").trim().toLowerCase().replace(/\s+/g, " ");
+            const mine = c.id === myClient.id || (myProjNorm && cProjNorm === myProjNorm);
             if (mine) {
               const steps = getFmsSteps(c),
                 done = steps.filter((s) => s.status === "done").length;
+              const pct = steps.length ? Math.round((done / steps.length) * 100) : 0;
               return `<div class="portal-card unlocked" onclick="openClientCard('${c.id}')">
-        <div class="client-card-header">
-          ${avatarHtml(c, 44, 15)}
-          <div class="client-card-info"><h3>${esc(c.name)}</h3><p>${esc(c.project || "Your Project")}</p><span class="client-id">${c.id}</span></div>
-        </div>
-        <div class="fms-mini">${steps.map((s) => `<div class="fms-step-dot ${s.status}"></div>`).join("") || '<span style="font-size:11.5px;color:var(--text-muted)">No steps</span>'}</div>
-        <div class="card-footer"><span style="display:inline-flex;align-items:center;gap:5px;"><i data-lucide="unlock" class="icon-sm" style="color:var(--accent-green)"></i> ${done}/${steps.length} steps done</span><span style="color:var(--accent-orange);font-weight:600;display:inline-flex;align-items:center;gap:4px;">Open <i data-lucide="arrow-right" class="icon-sm"></i></span></div>
-      </div>`;
+                <div class="client-card-header">
+                  ${avatarHtml(c, 44, 15)}
+                  <div class="client-card-info"><h3>${esc(c.name)}</h3><p>${esc(c.project || "Your Project")}</p><span class="client-id">${c.id}</span></div>
+                </div>
+                <div class="fms-mini">${steps.map((s) => `<div class="fms-step-dot ${s.status}"></div>`).join("") || '<span style="font-size:11.5px;color:var(--text-muted)">No steps</span>'}</div>
+                <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+                <div class="card-footer"><span style="display:inline-flex;align-items:center;gap:5px;"><i data-lucide="unlock" class="icon-sm" style="color:var(--accent-green)"></i> ${done}/${steps.length} steps (${pct}%)</span><span style="color:var(--accent-orange);font-weight:600;display:inline-flex;align-items:center;gap:4px;">Open <i data-lucide="arrow-right" class="icon-sm"></i></span></div>
+              </div>`;
             }
             return `<div class="portal-card locked">
-      <div class="client-card-header">
-        <div class="client-avatar" style="background:var(--bg-tertiary);color:var(--text-muted)"><i data-lucide="building-2" class="icon"></i></div>
-        <div class="client-card-info"><h3 style="color:var(--text-muted)">Private Client</h3><p style="color:var(--text-muted)">Access Restricted</p></div>
-      </div>
-      <div class="lock-overlay"><i data-lucide="lock" class="icon-lg"></i><div class="lock-text">Not accessible</div></div>
-    </div>`;
+              <div class="client-card-header">
+                <div class="client-avatar" style="background:var(--bg-tertiary);color:var(--text-muted)"><i data-lucide="building-2" class="icon"></i></div>
+                <div class="client-card-info"><h3 style="color:var(--text-muted)">Private Client</h3><p style="color:var(--text-muted)">Access Restricted</p></div>
+              </div>
+              <div class="lock-overlay"><i data-lucide="lock" class="icon-lg"></i><div class="lock-text">Not accessible</div></div>
+            </div>`;
           })
           .join("");
         refreshIcons();
@@ -3861,27 +3841,13 @@ function logout() {
 
         curCid = id;
         document.getElementById("cc-name").textContent = c.name || "—";
-        document.getElementById("cc-sub").textContent =
-          `${id} · ${c.project || ""}`;
+        document.getElementById("cc-sub").textContent = `${id} · ${c.project || ""}`;
         const steps = getFmsSteps(c);
         document.getElementById("cc-fms-tl").innerHTML = fmsTimelineHtml(steps);
-        document.getElementById("cc-docs-list").innerHTML = allDocsHtml(
-          c,
-          steps,
-        );
-
-        const challans = getClientChallans(c);
-        document.getElementById("cc-challan-list").innerHTML =
-          challanListHtml(challans);
-
-        const safetyChecks = getClientSafetyChecks(c);
-        document.getElementById("cc-safety-list").innerHTML =
-          safetyListHtml(safetyChecks);
-
-        const specChanges = getClientSpecChanges(c);
-        document.getElementById("cc-spec-list").innerHTML =
-          specListHtml(specChanges);
-
+        document.getElementById("cc-docs-list").innerHTML = allDocsHtml(c, steps);
+        document.getElementById("cc-challan-list").innerHTML = challanListHtml(getClientChallans(c));
+        document.getElementById("cc-safety-list").innerHTML = safetyListHtml(getClientSafetyChecks(c));
+        document.getElementById("cc-spec-list").innerHTML = specListHtml(getClientSpecChanges(c));
         document.getElementById("cc-info-grid").innerHTML = infoGridHtml(c);
         renderMsgsEl("cc-msgs", id);
         resetTabs("screen-client-card");
@@ -3889,26 +3855,25 @@ function logout() {
         saveSession({ screen: "screen-client-card", cid: id, tab: "fms" });
       }
 
-       function renderMsgsEl(elId, cid) {
+      function renderMsgsEl(elId, cid) {
         const el = document.getElementById(elId),
           msgs = LS.msgs[cid] || [];
         if (!msgs.length) {
-          el.innerHTML =
-            '<div class="empty-state" style="padding:28px;border:none;background:transparent"><div class="ei"><i data-lucide="message-square" class="icon-lg"></i></div><p style="font-size:12.5px">No messages yet.</p></div>';
+          el.innerHTML = '<div class="empty-state" style="padding:28px;border:none;background:transparent"><div class="ei"><i data-lucide="message-square" class="icon-lg"></i></div><p style="font-size:12.5px">No messages yet.</p></div>';
           refreshIcons();
           return;
         }
         el.innerHTML = msgs
           .map(
             (m) => `<div class="message-bubble ${m.from}">
-    <span class="bubble-sender">${
-      m.from === "admin"
-        ? '<i data-lucide="shield-check" class="icon-sm" style="width:12px;height:12px"></i> Admin'
-        : '<i data-lucide="user" class="icon-sm" style="width:12px;height:12px"></i> Client'
-    }</span>
-    <div class="bubble-text">${esc(m.text)}</div>
-    <span class="bubble-time">${m.time}</span>
-  </div>`,
+              <span class="bubble-sender">${
+                m.from === "admin"
+                  ? '<i data-lucide="shield-check" class="icon-sm" style="width:12px;height:12px"></i> Admin'
+                  : '<i data-lucide="user" class="icon-sm" style="width:12px;height:12px"></i> Client'
+              }</span>
+              <div class="bubble-text">${esc(m.text)}</div>
+              <span class="bubble-time">${m.time}</span>
+            </div>`,
           )
           .join("");
         el.scrollTop = el.scrollHeight;
@@ -3957,39 +3922,33 @@ function logout() {
         const clients = getClients();
         el.innerHTML = entries
           .map(([cid, msgs]) => {
-            const c = clients.find((x) => x.id === cid) || {
-              name: cid,
-              id: cid,
-            };
+            const c = clients.find((x) => x.id === cid) || { name: cid, id: cid };
             const last = msgs[msgs.length - 1];
             return `<div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;cursor:pointer;box-shadow:var(--shadow-xs)" onclick="openDetail('${cid}')">
-      <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
-        ${avatarHtml(c, 38, 13)}
-        <div><div style="font-weight:600;font-size:14px">${esc(c.name || cid)}</div><div style="font-size:12px;color:var(--text-muted)">${cid} · ${msgs.length} messages</div></div>
-        <span style="margin-left:auto;font-size:11.5px;color:var(--text-muted)">${last.time}</span>
-      </div>
-      <div style="font-size:13px;color:var(--text-secondary);padding:10px 12px;background:var(--bg-primary);border:1px solid var(--border);border-radius:8px">${esc(last.text)}</div>
-    </div>`;
+              <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+                ${avatarHtml(c, 38, 13)}
+                <div><div style="font-weight:600;font-size:14px">${esc(c.name || cid)}</div><div style="font-size:12px;color:var(--text-muted)">${cid} · ${msgs.length} messages</div></div>
+                <span style="margin-left:auto;font-size:11.5px;color:var(--text-muted)">${last.time}</span>
+              </div>
+              <div style="font-size:13px;color:var(--text-secondary);padding:10px 12px;background:var(--bg-primary);border:1px solid var(--border);border-radius:8px">${esc(last.text)}</div>
+            </div>`;
           })
           .join("");
         refreshIcons();
       }
 
-       function renderAccess() {
+      function renderAccess() {
         const el = document.getElementById("access-list"),
           clients = getClients();
         if (!clients.length) {
-          el.innerHTML =
-            '<div class="empty-state"><div class="ei"><i data-lucide="clock" class="icon-xl"></i></div><p>No clients loaded yet. Click Refresh on Dashboard.</p></div>';
+          el.innerHTML = '<div class="empty-state"><div class="ei"><i data-lucide="clock" class="icon-xl"></i></div><p>No clients loaded yet. Click Refresh on Dashboard.</p></div>';
           refreshIcons();
           return;
         }
         el.innerHTML = clients
           .map((c) => {
             const hasPassword = !!LS.pw[c.id];
-            const buttonHtml = hasPassword
-              ? `<span style="font-size: 12px; font-weight: 500; color: var(--text-muted); padding: 7px 12px; display: inline-flex; align-items: center; gap: 5px;"><i data-lucide="lock" class="icon-sm"></i> Locked</span>`
-              : `<button class="btn btn-primary btn-sm" style="margin-top:0" onclick="openPassModal('${c.id}','${esc(c.name || "")}')">Set Password</button>`;
+            const buttonHtml = `<button class="btn btn-${hasPassword ? "ghost" : "primary"} btn-sm" style="margin-top:0" onclick="openPassModal('${c.id}','${esc(c.name || "")}')">${hasPassword ? "Reset Password" : "Set Password"}</button>`;
 
             return `
               <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;display:flex;align-items:center;gap:14px;box-shadow:var(--shadow-xs)">
@@ -4015,37 +3974,25 @@ function logout() {
       let passTarget = null;
       function openPassModal(id, name) {
         passTarget = id;
-        document.getElementById("pass-sub").textContent =
-          `Set login password for ${name} (${id})`;
+        document.getElementById("pass-sub").textContent = `Set or reset login password for ${name} (${id})`;
         document.getElementById("pass-inp").value = LS.pw[id] || "";
         openModal("modal-pass");
       }
       function confirmPass() {
         if (!passTarget) return;
-        if (LS.pw[passTarget]) {
-          toast(
-            "Password has already been set and cannot be altered.",
-            "error",
-          );
-          closeModal("modal-pass");
-          return;
-        }
-
         const p = document.getElementById("pass-inp").value.trim();
         if (!p) {
           toast("Enter a password", "error");
           return;
         }
-
         LS.pw[passTarget] = p;
         saveLS();
         closeModal("modal-pass");
         renderAccess();
-        toast("Password saved and locked for " + passTarget);
+        toast("Password saved for " + passTarget);
         passTarget = null;
       }
 
-     
       function swTab(name, el, screen, prefix) {
         document
           .querySelectorAll(`#${screen} .tab`)
@@ -4066,7 +4013,7 @@ function logout() {
           .forEach((p, i) => p.classList.toggle("active", i === 0));
       }
 
-       function openModal(id) {
+      function openModal(id) {
         document.getElementById(id).classList.add("open");
       }
       function closeModal(id) {
@@ -4092,11 +4039,61 @@ function logout() {
         t._t = setTimeout(() => t.classList.remove("show"), 3200);
       }
 
+      function restoreTab(screenId, tabName, prefix) {
+        if (!tabName || tabName === "fms") return;
+        const tabPanel = document.getElementById(prefix + tabName);
+        if (!tabPanel) return;
+        document
+          .querySelectorAll(`#${screenId} .tab-panel`)
+          .forEach((p) => p.classList.remove("active"));
+        tabPanel.classList.add("active");
+        document.querySelectorAll(`#${screenId} .tab`).forEach((btn) => {
+          const oc = btn.getAttribute("onclick") || "";
+          btn.classList.toggle("active", oc.includes(`'${tabName}'`));
+        });
+      }
+
       refreshIcons();
       (async () => {
+        const s = LS.session;
+        if (!s || !s.user) {
+          showScreen("screen-login");
+          try {
+            await loadSheets();
+          } catch (e) {}
+          return;
+        }
+
+        curUser = s.user;
+        loginRole = s.role || "admin";
+
         try {
           await loadSheets();
         } catch (e) {}
+
+        if (s.role === "admin" && s.user === "admin") {
+          await showAdmin();
+          if (s.screen === "screen-client-detail" && s.cid) {
+            openDetail(s.cid);
+            restoreTab("screen-client-detail", s.tab, "tab-");
+          } else if (s.adminPage && s.adminPage !== "home") {
+            aNav(s.adminPage, null);
+          }
+        } else if (s.role === "client") {
+          const idx = parseInt(s.user.replace("CLT-", "")) - 1;
+          if (idx >= 0 && idx < projectRows.length) {
+            const clientObj = buildClient(projectRows[idx], idx);
+            showClientPortal(clientObj);
+            if (s.screen === "screen-client-card" && s.cid) {
+              openClientCard(s.cid);
+              restoreTab("screen-client-card", s.tab, "cc-");
+            }
+          } else {
+            logout();
+          }
+        } else {
+          logout();
+        }
       })();
     </script>
   </body>
